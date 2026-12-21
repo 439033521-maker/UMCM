@@ -1,0 +1,2581 @@
+{
+  "name": "S5-M1.1 固定开发集与独立评测集",
+  "note": "40 条人工事实、120 条有效查询、20 条无答案查询；dev 与 independent 事实互不重叠。标签先于评测人工确定。",
+  "now": "2026-12-14T04:00:00.000Z",
+  "timeZone": "Asia/Shanghai",
+  "facts": [
+    {
+      "split": "dev",
+      "key": "rollback-window",
+      "text": "数据库迁移的回滚窗口是 30 分钟",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "数据库迁移的回滚窗口是 30 分钟",
+      "queries": [
+        {
+          "text": "回滚窗口是多少",
+          "type": "lexical"
+        },
+        {
+          "text": "迁移失败后多久必须回滚",
+          "type": "paraphrase"
+        },
+        {
+          "text": "数据库 rollback window",
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "deploy-target",
+      "text": "生产环境部署目标是杭州机房",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "生产环境部署目标是杭州机房",
+      "queries": [
+        {
+          "text": "部署目标机房",
+          "type": "lexical"
+        },
+        {
+          "text": "生产环境部署到哪里",
+          "type": "paraphrase"
+        },
+        {
+          "text": "杭州机房",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "cache-ttl",
+      "text": "缓存策略采用 TTL 60 秒",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "缓存策略采用 TTL 60 秒",
+      "queries": [
+        {
+          "text": "缓存 TTL 策略",
+          "type": "lexical"
+        },
+        {
+          "text": "缓存多久过期",
+          "type": "paraphrase"
+        },
+        {
+          "text": "TTL 60 秒",
+          "type": "technical"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "release-canary",
+      "text": "发布流程先做 10% 灰度，再全量发布",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "发布流程先做 10% 灰度，再全量发布",
+      "queries": [
+        {
+          "text": "灰度发布比例",
+          "type": "lexical"
+        },
+        {
+          "text": "发布先放多少流量",
+          "type": "paraphrase"
+        },
+        {
+          "text": "10% 灰度",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "backup-retention",
+      "text": "离线备份保留 14 天",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "离线备份保留 14 天",
+      "queries": [
+        {
+          "text": "备份保留多久",
+          "type": "lexical"
+        },
+        {
+          "text": "离线备份保存多少天",
+          "type": "paraphrase"
+        },
+        {
+          "text": "14 天备份",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "http-port",
+      "text": "本地 HTTP 服务端口是 8799",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "本地 HTTP 服务端口是 8799",
+      "queries": [
+        {
+          "text": "HTTP 服务端口",
+          "type": "lexical"
+        },
+        {
+          "text": "本地服务监听哪个端口",
+          "type": "paraphrase"
+        },
+        {
+          "text": "8799",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "log-rotation",
+      "text": "日志在 20 MiB 或 7 天时轮转",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "日志在 20 MiB 或 7 天时轮转",
+      "queries": [
+        {
+          "text": "日志轮转阈值",
+          "type": "lexical"
+        },
+        {
+          "text": "日志什么时候轮转",
+          "type": "paraphrase"
+        },
+        {
+          "text": "20 MiB 7 天",
+          "type": "technical"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "owner-token-rotation",
+      "text": "所有者凭据每 90 天轮换",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "所有者凭据每 90 天轮换",
+      "queries": [
+        {
+          "text": "所有者凭据轮换周期",
+          "type": "lexical"
+        },
+        {
+          "text": "owner token 多久更换",
+          "type": "mixed"
+        },
+        {
+          "text": "90 天轮换",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "sqlite-wal",
+      "text": "SQLite 使用 WAL，并定期执行 checkpoint",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "SQLite 使用 WAL，并定期执行 checkpoint",
+      "queries": [
+        {
+          "text": "SQLite WAL checkpoint",
+          "type": "technical"
+        },
+        {
+          "text": "数据库日志模式是什么",
+          "type": "paraphrase"
+        },
+        {
+          "text": "WAL 检查点",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "node-runtime",
+      "text": "运行时固定使用 Node.js 24",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "运行时固定使用 Node.js 24",
+      "queries": [
+        {
+          "text": "Node.js 24",
+          "type": "technical"
+        },
+        {
+          "text": "运行使用哪个 Node 版本",
+          "type": "paraphrase"
+        },
+        {
+          "text": "Node 24 运行时",
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "candidate-source",
+      "text": "候选检索源码位于 src/core/candidates.ts",
+      "keywords": [
+        "候选检索源码",
+        "candidates.ts"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "候选检索源码位于 src/core/candidates.ts",
+      "queries": [
+        {
+          "text": "src/core/candidates.ts",
+          "type": "exact"
+        },
+        {
+          "text": "候选检索源码文件",
+          "type": "paraphrase"
+        },
+        {
+          "text": "candidates.ts 文件",
+          "type": "filename"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "release-version",
+      "text": "当前发布版本号是 v2.1.0",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "当前发布版本号是 v2.1.0",
+      "queries": [
+        {
+          "text": "v2.1.0",
+          "type": "exact"
+        },
+        {
+          "text": "当前发布版本号",
+          "type": "paraphrase"
+        },
+        {
+          "text": "2.1.0 版本",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "jp-migration",
+      "text": "データベース移行は夜間に行う",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "データベース移行は夜間に行う",
+      "queries": [
+        {
+          "text": "データベース 移行",
+          "type": "japanese"
+        },
+        {
+          "text": "数据库迁移在什么时候做",
+          "type": "paraphrase"
+        },
+        {
+          "text": "夜間移行",
+          "type": "japanese"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "en-rollback",
+      "text": "The rollback window is 30 minutes",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "The rollback window is 30 minutes",
+      "queries": [
+        {
+          "text": "rollback window",
+          "type": "english"
+        },
+        {
+          "text": "how long is the rollback window",
+          "type": "english"
+        },
+        {
+          "text": "30 minutes rollback",
+          "type": "english"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "mixed-deploy",
+      "text": "Node.js 部署使用 v2.1.0 发布脚本",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "Node.js 部署使用 v2.1.0 发布脚本",
+      "queries": [
+        {
+          "text": "Node.js 部署 v2.1.0",
+          "type": "mixed"
+        },
+        {
+          "text": "Node 部署脚本版本",
+          "type": "paraphrase"
+        },
+        {
+          "text": "v2.1.0 发布脚本",
+          "type": "technical"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "yesterday-deploy",
+      "text": "昨天完成杭州机房部署",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": "yesterday",
+      "eventText": "昨天完成杭州机房部署",
+      "queries": [
+        {
+          "text": "昨天完成了什么部署",
+          "type": "temporal"
+        },
+        {
+          "text": "昨天的部署记录",
+          "type": "temporal"
+        },
+        {
+          "text": "昨天杭州机房",
+          "type": "temporal"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "last-month-incident",
+      "text": "上月缓存雪崩事故已恢复",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": "last_month",
+      "eventText": "上月缓存雪崩事故已恢复",
+      "queries": [
+        {
+          "text": "上月的缓存事故",
+          "type": "temporal"
+        },
+        {
+          "text": "上个月发生了什么故障",
+          "type": "temporal"
+        },
+        {
+          "text": "上月缓存雪崩",
+          "type": "temporal"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "this-week-review",
+      "text": "本周完成了记忆检索评审",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": "this_week",
+      "eventText": "本周完成了记忆检索评审",
+      "queries": [
+        {
+          "text": "本周做了什么评审",
+          "type": "temporal"
+        },
+        {
+          "text": "这周记忆检索评审",
+          "type": "temporal"
+        },
+        {
+          "text": "本周评审记录",
+          "type": "temporal"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "p1-deadline",
+      "text": "项目一的交付截止日是 2026-12-20",
+      "keywords": [],
+      "scope": "project",
+      "project": "p1",
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "项目一的交付截止日是 2026-12-20",
+      "queries": [
+        {
+          "text": "项目一交付截止日",
+          "type": "project"
+        },
+        {
+          "text": "项目一什么时候交付",
+          "type": "project"
+        },
+        {
+          "text": "2026-12-20 截止",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "p1-unrelated",
+      "text": "项目一的团建地点是千岛湖",
+      "keywords": [],
+      "scope": "project",
+      "project": "p1",
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "项目一的团建地点是千岛湖",
+      "queries": [
+        {
+          "text": "项目一团建地点",
+          "type": "project"
+        },
+        {
+          "text": "项目一去哪里团建",
+          "type": "project"
+        },
+        {
+          "text": "千岛湖团建",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "p2-budget",
+      "text": "项目二预算上限为 80 万元",
+      "keywords": [],
+      "scope": "project",
+      "project": "p2",
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "项目二预算上限为 80 万元",
+      "queries": [
+        {
+          "text": "项目二预算上限",
+          "type": "project"
+        },
+        {
+          "text": "项目二最多花多少钱",
+          "type": "project"
+        },
+        {
+          "text": "80 万元预算",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "reimbursement-company",
+      "text": "开票公司为杭州星云科技有限公司",
+      "keywords": [
+        "报销公司名称",
+        "发票抬头",
+        "开票公司"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "开票公司为杭州星云科技有限公司",
+      "queries": [
+        {
+          "text": "报销公司名称",
+          "type": "subject"
+        },
+        {
+          "text": "发票抬头是哪家公司",
+          "type": "subject"
+        },
+        {
+          "text": "杭州星云科技",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "key": "dark-theme",
+      "text": "用户可能偏好深色主题",
+      "keywords": [
+        "界面主题偏好",
+        "深色主题"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "supported",
+      "authority": "inferred",
+      "occurred": null,
+      "eventText": "用户可能偏好深色主题",
+      "queries": [
+        {
+          "text": "界面主题偏好",
+          "type": "subject"
+        },
+        {
+          "text": "用户喜欢什么主题",
+          "type": "subject"
+        },
+        {
+          "text": "深色主题",
+          "type": "lexical"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "index-prefix",
+      "text": "数据库索引统一使用 idx_ 前缀",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "数据库索引统一使用 idx_ 前缀",
+      "queries": [
+        {
+          "text": "数据库索引前缀",
+          "type": "lexical"
+        },
+        {
+          "text": "索引命名有什么规则",
+          "type": "paraphrase"
+        },
+        {
+          "text": "idx_ 前缀",
+          "type": "technical"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "export-endpoint",
+      "text": "管理导出接口是 /v1/admin/export",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "管理导出接口是 /v1/admin/export",
+      "queries": [
+        {
+          "text": "/v1/admin/export",
+          "type": "exact"
+        },
+        {
+          "text": "管理导出接口路径",
+          "type": "paraphrase"
+        },
+        {
+          "text": "admin export endpoint",
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "manifest-file",
+      "text": "发行包校验清单名为 SHA256SUMS_外部.txt",
+      "keywords": [
+        "发行包校验清单",
+        "SHA256SUMS"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "发行包校验清单名为 SHA256SUMS_外部.txt",
+      "queries": [
+        {
+          "text": "SHA256SUMS_外部.txt",
+          "type": "filename"
+        },
+        {
+          "text": "发行包校验清单文件名",
+          "type": "paraphrase"
+        },
+        {
+          "text": "外部 SHA256 清单",
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "audit-retention",
+      "text": "审计记录保留 30 天",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "审计记录保留 30 天",
+      "queries": [
+        {
+          "text": "审计记录保留多久",
+          "type": "lexical"
+        },
+        {
+          "text": "审计数据保存多少天",
+          "type": "paraphrase"
+        },
+        {
+          "text": "30 天审计",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "incident-owner",
+      "text": "故障负责人是运维值班组",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "故障负责人是运维值班组",
+      "queries": [
+        {
+          "text": "故障负责人是谁",
+          "type": "lexical"
+        },
+        {
+          "text": "事故由谁负责",
+          "type": "paraphrase"
+        },
+        {
+          "text": "运维值班组",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "timezone",
+      "text": "时间解析优先使用 Asia/Shanghai",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "时间解析优先使用 Asia/Shanghai",
+      "queries": [
+        {
+          "text": "Asia/Shanghai",
+          "type": "technical"
+        },
+        {
+          "text": "时间解析用哪个时区",
+          "type": "paraphrase"
+        },
+        {
+          "text": "上海时区",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "last-year-audit",
+      "text": "去年完成了首次全量审计",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": "last_year",
+      "eventText": "去年完成了首次全量审计",
+      "queries": [
+        {
+          "text": "去年做了什么审计",
+          "type": "temporal"
+        },
+        {
+          "text": "去年的全量审计",
+          "type": "temporal"
+        },
+        {
+          "text": "去年首次审计",
+          "type": "temporal"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "date-release",
+      "text": "2026-11-28 发布了候选版本",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": "date",
+      "eventText": "2026-11-28 发布了候选版本",
+      "queries": [
+        {
+          "text": "2026-11-28 发布了什么",
+          "type": "temporal"
+        },
+        {
+          "text": "11 月 28 日发布记录",
+          "type": "temporal"
+        },
+        {
+          "text": "2026-11-28 发布",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "p1-api",
+      "text": "项目一要求保持 v1 API 兼容",
+      "keywords": [],
+      "scope": "project",
+      "project": "p1",
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "项目一要求保持 v1 API 兼容",
+      "queries": [
+        {
+          "text": "项目一 API 兼容要求",
+          "type": "project"
+        },
+        {
+          "text": "项目一接口要兼容什么版本",
+          "type": "project"
+        },
+        {
+          "text": "v1 API 兼容",
+          "type": "technical"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "p2-unrelated",
+      "text": "项目二的办公室在滨江",
+      "keywords": [],
+      "scope": "project",
+      "project": "p2",
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "项目二的办公室在滨江",
+      "queries": [
+        {
+          "text": "项目二办公室地点",
+          "type": "project"
+        },
+        {
+          "text": "项目二在哪里办公",
+          "type": "project"
+        },
+        {
+          "text": "滨江办公室",
+          "type": "entity"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "contract-number",
+      "text": "采购合同编号为 HT-2026-0417",
+      "keywords": [
+        "采购合同编号",
+        "合同编号"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "采购合同编号为 HT-2026-0417",
+      "queries": [
+        {
+          "text": "采购合同编号",
+          "type": "subject"
+        },
+        {
+          "text": "合同编号是多少",
+          "type": "subject"
+        },
+        {
+          "text": "HT-2026-0417",
+          "type": "exact"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "jp-backup",
+      "text": "バックアップ保持期間は 30 日",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "バックアップ保持期間は 30 日",
+      "queries": [
+        {
+          "text": "バックアップ 保持期間",
+          "type": "japanese"
+        },
+        {
+          "text": "备份保留期是多少天",
+          "type": "paraphrase"
+        },
+        {
+          "text": "30 日 バックアップ",
+          "type": "japanese"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "en-release",
+      "text": "The release rollback window is 30 minutes",
+      "keywords": [],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "The release rollback window is 30 minutes",
+      "queries": [
+        {
+          "text": "release rollback window",
+          "type": "english"
+        },
+        {
+          "text": "what is the release rollback window",
+          "type": "english"
+        },
+        {
+          "text": "30 minutes release rollback",
+          "type": "english"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "migration-005",
+      "text": "迁移 005 尚未实施",
+      "keywords": [
+        "migration 005",
+        "迁移 005"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "迁移 005 尚未实施",
+      "queries": [
+        {
+          "text": "migrations/005.sql",
+          "type": "exact"
+        },
+        {
+          "text": "迁移 005 状态",
+          "type": "technical"
+        },
+        {
+          "text": "005 迁移",
+          "type": "numeric"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "perf-script",
+      "text": "性能基准脚本是 scripts/perf/p01-bench.mjs",
+      "keywords": [
+        "性能基准脚本",
+        "p01-bench"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "性能基准脚本是 scripts/perf/p01-bench.mjs",
+      "queries": [
+        {
+          "text": "scripts/perf/p01-bench.mjs",
+          "type": "filename"
+        },
+        {
+          "text": "性能基准脚本路径",
+          "type": "paraphrase"
+        },
+        {
+          "text": "p01-bench.mjs",
+          "type": "filename"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "emoji-preference",
+      "text": "回复中不要使用表情符号",
+      "keywords": [
+        "回复表情偏好",
+        "表情符号"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "回复中不要使用表情符号",
+      "queries": [
+        {
+          "text": "回复表情偏好",
+          "type": "subject"
+        },
+        {
+          "text": "回复里能不能用表情",
+          "type": "subject"
+        },
+        {
+          "text": "不要使用表情符号",
+          "type": "lexical"
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "key": "attachment-limit",
+      "text": "单个附件大小上限为 25 MiB",
+      "keywords": [
+        "附件大小上限"
+      ],
+      "scope": "global",
+      "project": null,
+      "evidence": "explicit",
+      "authority": "user_confirmed",
+      "occurred": null,
+      "eventText": "单个附件大小上限为 25 MiB",
+      "queries": [
+        {
+          "text": "附件大小上限",
+          "type": "lexical"
+        },
+        {
+          "text": "单个附件最多多大",
+          "type": "paraphrase"
+        },
+        {
+          "text": "25 MiB 附件",
+          "type": "technical"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "Drollback-window-1",
+      "split": "dev",
+      "query": "回滚窗口是多少",
+      "type": "lexical",
+      "expect": [
+        "rollback-window"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drollback-window-2",
+      "split": "dev",
+      "query": "迁移失败后多久必须回滚",
+      "type": "paraphrase",
+      "expect": [
+        "rollback-window"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drollback-window-3",
+      "split": "dev",
+      "query": "数据库 rollback window",
+      "type": "mixed",
+      "expect": [
+        "rollback-window"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddeploy-target-1",
+      "split": "dev",
+      "query": "部署目标机房",
+      "type": "lexical",
+      "expect": [
+        "deploy-target"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddeploy-target-2",
+      "split": "dev",
+      "query": "生产环境部署到哪里",
+      "type": "paraphrase",
+      "expect": [
+        "deploy-target"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddeploy-target-3",
+      "split": "dev",
+      "query": "杭州机房",
+      "type": "entity",
+      "expect": [
+        "deploy-target"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcache-ttl-1",
+      "split": "dev",
+      "query": "缓存 TTL 策略",
+      "type": "lexical",
+      "expect": [
+        "cache-ttl"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcache-ttl-2",
+      "split": "dev",
+      "query": "缓存多久过期",
+      "type": "paraphrase",
+      "expect": [
+        "cache-ttl"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcache-ttl-3",
+      "split": "dev",
+      "query": "TTL 60 秒",
+      "type": "technical",
+      "expect": [
+        "cache-ttl"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-canary-1",
+      "split": "dev",
+      "query": "灰度发布比例",
+      "type": "lexical",
+      "expect": [
+        "release-canary"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-canary-2",
+      "split": "dev",
+      "query": "发布先放多少流量",
+      "type": "paraphrase",
+      "expect": [
+        "release-canary"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-canary-3",
+      "split": "dev",
+      "query": "10% 灰度",
+      "type": "numeric",
+      "expect": [
+        "release-canary"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dbackup-retention-1",
+      "split": "dev",
+      "query": "备份保留多久",
+      "type": "lexical",
+      "expect": [
+        "backup-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dbackup-retention-2",
+      "split": "dev",
+      "query": "离线备份保存多少天",
+      "type": "paraphrase",
+      "expect": [
+        "backup-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dbackup-retention-3",
+      "split": "dev",
+      "query": "14 天备份",
+      "type": "numeric",
+      "expect": [
+        "backup-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dhttp-port-1",
+      "split": "dev",
+      "query": "HTTP 服务端口",
+      "type": "lexical",
+      "expect": [
+        "http-port"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dhttp-port-2",
+      "split": "dev",
+      "query": "本地服务监听哪个端口",
+      "type": "paraphrase",
+      "expect": [
+        "http-port"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dhttp-port-3",
+      "split": "dev",
+      "query": "8799",
+      "type": "numeric",
+      "expect": [
+        "http-port"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlog-rotation-1",
+      "split": "dev",
+      "query": "日志轮转阈值",
+      "type": "lexical",
+      "expect": [
+        "log-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlog-rotation-2",
+      "split": "dev",
+      "query": "日志什么时候轮转",
+      "type": "paraphrase",
+      "expect": [
+        "log-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlog-rotation-3",
+      "split": "dev",
+      "query": "20 MiB 7 天",
+      "type": "technical",
+      "expect": [
+        "log-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Downer-token-rotation-1",
+      "split": "dev",
+      "query": "所有者凭据轮换周期",
+      "type": "lexical",
+      "expect": [
+        "owner-token-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Downer-token-rotation-2",
+      "split": "dev",
+      "query": "owner token 多久更换",
+      "type": "mixed",
+      "expect": [
+        "owner-token-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Downer-token-rotation-3",
+      "split": "dev",
+      "query": "90 天轮换",
+      "type": "numeric",
+      "expect": [
+        "owner-token-rotation"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dsqlite-wal-1",
+      "split": "dev",
+      "query": "SQLite WAL checkpoint",
+      "type": "technical",
+      "expect": [
+        "sqlite-wal"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dsqlite-wal-2",
+      "split": "dev",
+      "query": "数据库日志模式是什么",
+      "type": "paraphrase",
+      "expect": [
+        "sqlite-wal"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dsqlite-wal-3",
+      "split": "dev",
+      "query": "WAL 检查点",
+      "type": "entity",
+      "expect": [
+        "sqlite-wal"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dnode-runtime-1",
+      "split": "dev",
+      "query": "Node.js 24",
+      "type": "technical",
+      "expect": [
+        "node-runtime"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dnode-runtime-2",
+      "split": "dev",
+      "query": "运行使用哪个 Node 版本",
+      "type": "paraphrase",
+      "expect": [
+        "node-runtime"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dnode-runtime-3",
+      "split": "dev",
+      "query": "Node 24 运行时",
+      "type": "mixed",
+      "expect": [
+        "node-runtime"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcandidate-source-1",
+      "split": "dev",
+      "query": "src/core/candidates.ts",
+      "type": "exact",
+      "expect": [
+        "candidate-source"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcandidate-source-2",
+      "split": "dev",
+      "query": "候选检索源码文件",
+      "type": "paraphrase",
+      "expect": [
+        "candidate-source"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dcandidate-source-3",
+      "split": "dev",
+      "query": "candidates.ts 文件",
+      "type": "filename",
+      "expect": [
+        "candidate-source"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-version-1",
+      "split": "dev",
+      "query": "v2.1.0",
+      "type": "exact",
+      "expect": [
+        "release-version"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-version-2",
+      "split": "dev",
+      "query": "当前发布版本号",
+      "type": "paraphrase",
+      "expect": [
+        "release-version"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Drelease-version-3",
+      "split": "dev",
+      "query": "2.1.0 版本",
+      "type": "numeric",
+      "expect": [
+        "release-version"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Djp-migration-1",
+      "split": "dev",
+      "query": "データベース 移行",
+      "type": "japanese",
+      "expect": [
+        "jp-migration"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Djp-migration-2",
+      "split": "dev",
+      "query": "数据库迁移在什么时候做",
+      "type": "paraphrase",
+      "expect": [
+        "jp-migration"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Djp-migration-3",
+      "split": "dev",
+      "query": "夜間移行",
+      "type": "japanese",
+      "expect": [
+        "jp-migration"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Den-rollback-1",
+      "split": "dev",
+      "query": "rollback window",
+      "type": "english",
+      "expect": [
+        "en-rollback"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Den-rollback-2",
+      "split": "dev",
+      "query": "how long is the rollback window",
+      "type": "english",
+      "expect": [
+        "en-rollback"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Den-rollback-3",
+      "split": "dev",
+      "query": "30 minutes rollback",
+      "type": "english",
+      "expect": [
+        "en-rollback"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dmixed-deploy-1",
+      "split": "dev",
+      "query": "Node.js 部署 v2.1.0",
+      "type": "mixed",
+      "expect": [
+        "mixed-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dmixed-deploy-2",
+      "split": "dev",
+      "query": "Node 部署脚本版本",
+      "type": "paraphrase",
+      "expect": [
+        "mixed-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dmixed-deploy-3",
+      "split": "dev",
+      "query": "v2.1.0 发布脚本",
+      "type": "technical",
+      "expect": [
+        "mixed-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dyesterday-deploy-1",
+      "split": "dev",
+      "query": "昨天完成了什么部署",
+      "type": "temporal",
+      "expect": [
+        "yesterday-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dyesterday-deploy-2",
+      "split": "dev",
+      "query": "昨天的部署记录",
+      "type": "temporal",
+      "expect": [
+        "yesterday-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dyesterday-deploy-3",
+      "split": "dev",
+      "query": "昨天杭州机房",
+      "type": "temporal",
+      "expect": [
+        "yesterday-deploy"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlast-month-incident-1",
+      "split": "dev",
+      "query": "上月的缓存事故",
+      "type": "temporal",
+      "expect": [
+        "last-month-incident"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlast-month-incident-2",
+      "split": "dev",
+      "query": "上个月发生了什么故障",
+      "type": "temporal",
+      "expect": [
+        "last-month-incident"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dlast-month-incident-3",
+      "split": "dev",
+      "query": "上月缓存雪崩",
+      "type": "temporal",
+      "expect": [
+        "last-month-incident"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dthis-week-review-1",
+      "split": "dev",
+      "query": "本周做了什么评审",
+      "type": "temporal",
+      "expect": [
+        "this-week-review"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dthis-week-review-2",
+      "split": "dev",
+      "query": "这周记忆检索评审",
+      "type": "temporal",
+      "expect": [
+        "this-week-review"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dthis-week-review-3",
+      "split": "dev",
+      "query": "本周评审记录",
+      "type": "temporal",
+      "expect": [
+        "this-week-review"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-deadline-1",
+      "split": "dev",
+      "query": "项目一交付截止日",
+      "type": "project",
+      "expect": [
+        "p1-deadline"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-deadline-2",
+      "split": "dev",
+      "query": "项目一什么时候交付",
+      "type": "project",
+      "expect": [
+        "p1-deadline"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-deadline-3",
+      "split": "dev",
+      "query": "2026-12-20 截止",
+      "type": "date",
+      "expect": [
+        "p1-deadline"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-unrelated-1",
+      "split": "dev",
+      "query": "项目一团建地点",
+      "type": "project",
+      "expect": [
+        "p1-unrelated"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-unrelated-2",
+      "split": "dev",
+      "query": "项目一去哪里团建",
+      "type": "project",
+      "expect": [
+        "p1-unrelated"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp1-unrelated-3",
+      "split": "dev",
+      "query": "千岛湖团建",
+      "type": "entity",
+      "expect": [
+        "p1-unrelated"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp2-budget-1",
+      "split": "dev",
+      "query": "项目二预算上限",
+      "type": "project",
+      "expect": [
+        "p2-budget"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp2-budget-2",
+      "split": "dev",
+      "query": "项目二最多花多少钱",
+      "type": "project",
+      "expect": [
+        "p2-budget"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dp2-budget-3",
+      "split": "dev",
+      "query": "80 万元预算",
+      "type": "numeric",
+      "expect": [
+        "p2-budget"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dreimbursement-company-1",
+      "split": "dev",
+      "query": "报销公司名称",
+      "type": "subject",
+      "expect": [
+        "reimbursement-company"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dreimbursement-company-2",
+      "split": "dev",
+      "query": "发票抬头是哪家公司",
+      "type": "subject",
+      "expect": [
+        "reimbursement-company"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Dreimbursement-company-3",
+      "split": "dev",
+      "query": "杭州星云科技",
+      "type": "entity",
+      "expect": [
+        "reimbursement-company"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddark-theme-1",
+      "split": "dev",
+      "query": "界面主题偏好",
+      "type": "subject",
+      "expect": [
+        "dark-theme"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddark-theme-2",
+      "split": "dev",
+      "query": "用户喜欢什么主题",
+      "type": "subject",
+      "expect": [
+        "dark-theme"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ddark-theme-3",
+      "split": "dev",
+      "query": "深色主题",
+      "type": "lexical",
+      "expect": [
+        "dark-theme"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iindex-prefix-1",
+      "split": "independent",
+      "query": "数据库索引前缀",
+      "type": "lexical",
+      "expect": [
+        "index-prefix"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iindex-prefix-2",
+      "split": "independent",
+      "query": "索引命名有什么规则",
+      "type": "paraphrase",
+      "expect": [
+        "index-prefix"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iindex-prefix-3",
+      "split": "independent",
+      "query": "idx_ 前缀",
+      "type": "technical",
+      "expect": [
+        "index-prefix"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iexport-endpoint-1",
+      "split": "independent",
+      "query": "/v1/admin/export",
+      "type": "exact",
+      "expect": [
+        "export-endpoint"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iexport-endpoint-2",
+      "split": "independent",
+      "query": "管理导出接口路径",
+      "type": "paraphrase",
+      "expect": [
+        "export-endpoint"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iexport-endpoint-3",
+      "split": "independent",
+      "query": "admin export endpoint",
+      "type": "mixed",
+      "expect": [
+        "export-endpoint"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imanifest-file-1",
+      "split": "independent",
+      "query": "SHA256SUMS_外部.txt",
+      "type": "filename",
+      "expect": [
+        "manifest-file"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imanifest-file-2",
+      "split": "independent",
+      "query": "发行包校验清单文件名",
+      "type": "paraphrase",
+      "expect": [
+        "manifest-file"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imanifest-file-3",
+      "split": "independent",
+      "query": "外部 SHA256 清单",
+      "type": "mixed",
+      "expect": [
+        "manifest-file"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iaudit-retention-1",
+      "split": "independent",
+      "query": "审计记录保留多久",
+      "type": "lexical",
+      "expect": [
+        "audit-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iaudit-retention-2",
+      "split": "independent",
+      "query": "审计数据保存多少天",
+      "type": "paraphrase",
+      "expect": [
+        "audit-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iaudit-retention-3",
+      "split": "independent",
+      "query": "30 天审计",
+      "type": "numeric",
+      "expect": [
+        "audit-retention"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iincident-owner-1",
+      "split": "independent",
+      "query": "故障负责人是谁",
+      "type": "lexical",
+      "expect": [
+        "incident-owner"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iincident-owner-2",
+      "split": "independent",
+      "query": "事故由谁负责",
+      "type": "paraphrase",
+      "expect": [
+        "incident-owner"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iincident-owner-3",
+      "split": "independent",
+      "query": "运维值班组",
+      "type": "entity",
+      "expect": [
+        "incident-owner"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Itimezone-1",
+      "split": "independent",
+      "query": "Asia/Shanghai",
+      "type": "technical",
+      "expect": [
+        "timezone"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Itimezone-2",
+      "split": "independent",
+      "query": "时间解析用哪个时区",
+      "type": "paraphrase",
+      "expect": [
+        "timezone"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Itimezone-3",
+      "split": "independent",
+      "query": "上海时区",
+      "type": "entity",
+      "expect": [
+        "timezone"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ilast-year-audit-1",
+      "split": "independent",
+      "query": "去年做了什么审计",
+      "type": "temporal",
+      "expect": [
+        "last-year-audit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ilast-year-audit-2",
+      "split": "independent",
+      "query": "去年的全量审计",
+      "type": "temporal",
+      "expect": [
+        "last-year-audit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ilast-year-audit-3",
+      "split": "independent",
+      "query": "去年首次审计",
+      "type": "temporal",
+      "expect": [
+        "last-year-audit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Idate-release-1",
+      "split": "independent",
+      "query": "2026-11-28 发布了什么",
+      "type": "temporal",
+      "expect": [
+        "date-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Idate-release-2",
+      "split": "independent",
+      "query": "11 月 28 日发布记录",
+      "type": "temporal",
+      "expect": [
+        "date-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Idate-release-3",
+      "split": "independent",
+      "query": "2026-11-28 发布",
+      "type": "date",
+      "expect": [
+        "date-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip1-api-1",
+      "split": "independent",
+      "query": "项目一 API 兼容要求",
+      "type": "project",
+      "expect": [
+        "p1-api"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip1-api-2",
+      "split": "independent",
+      "query": "项目一接口要兼容什么版本",
+      "type": "project",
+      "expect": [
+        "p1-api"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip1-api-3",
+      "split": "independent",
+      "query": "v1 API 兼容",
+      "type": "technical",
+      "expect": [
+        "p1-api"
+      ],
+      "project": "p1",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip2-unrelated-1",
+      "split": "independent",
+      "query": "项目二办公室地点",
+      "type": "project",
+      "expect": [
+        "p2-unrelated"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip2-unrelated-2",
+      "split": "independent",
+      "query": "项目二在哪里办公",
+      "type": "project",
+      "expect": [
+        "p2-unrelated"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ip2-unrelated-3",
+      "split": "independent",
+      "query": "滨江办公室",
+      "type": "entity",
+      "expect": [
+        "p2-unrelated"
+      ],
+      "project": "p2",
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Icontract-number-1",
+      "split": "independent",
+      "query": "采购合同编号",
+      "type": "subject",
+      "expect": [
+        "contract-number"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Icontract-number-2",
+      "split": "independent",
+      "query": "合同编号是多少",
+      "type": "subject",
+      "expect": [
+        "contract-number"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Icontract-number-3",
+      "split": "independent",
+      "query": "HT-2026-0417",
+      "type": "exact",
+      "expect": [
+        "contract-number"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ijp-backup-1",
+      "split": "independent",
+      "query": "バックアップ 保持期間",
+      "type": "japanese",
+      "expect": [
+        "jp-backup"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ijp-backup-2",
+      "split": "independent",
+      "query": "备份保留期是多少天",
+      "type": "paraphrase",
+      "expect": [
+        "jp-backup"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ijp-backup-3",
+      "split": "independent",
+      "query": "30 日 バックアップ",
+      "type": "japanese",
+      "expect": [
+        "jp-backup"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ien-release-1",
+      "split": "independent",
+      "query": "release rollback window",
+      "type": "english",
+      "expect": [
+        "en-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ien-release-2",
+      "split": "independent",
+      "query": "what is the release rollback window",
+      "type": "english",
+      "expect": [
+        "en-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Ien-release-3",
+      "split": "independent",
+      "query": "30 minutes release rollback",
+      "type": "english",
+      "expect": [
+        "en-release"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imigration-005-1",
+      "split": "independent",
+      "query": "migrations/005.sql",
+      "type": "exact",
+      "expect": [
+        "migration-005"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imigration-005-2",
+      "split": "independent",
+      "query": "迁移 005 状态",
+      "type": "technical",
+      "expect": [
+        "migration-005"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Imigration-005-3",
+      "split": "independent",
+      "query": "005 迁移",
+      "type": "numeric",
+      "expect": [
+        "migration-005"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iperf-script-1",
+      "split": "independent",
+      "query": "scripts/perf/p01-bench.mjs",
+      "type": "filename",
+      "expect": [
+        "perf-script"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iperf-script-2",
+      "split": "independent",
+      "query": "性能基准脚本路径",
+      "type": "paraphrase",
+      "expect": [
+        "perf-script"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iperf-script-3",
+      "split": "independent",
+      "query": "p01-bench.mjs",
+      "type": "filename",
+      "expect": [
+        "perf-script"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iemoji-preference-1",
+      "split": "independent",
+      "query": "回复表情偏好",
+      "type": "subject",
+      "expect": [
+        "emoji-preference"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iemoji-preference-2",
+      "split": "independent",
+      "query": "回复里能不能用表情",
+      "type": "subject",
+      "expect": [
+        "emoji-preference"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iemoji-preference-3",
+      "split": "independent",
+      "query": "不要使用表情符号",
+      "type": "lexical",
+      "expect": [
+        "emoji-preference"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N01",
+      "split": "dev",
+      "query": "量子计算机采购流程",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N02",
+      "split": "dev",
+      "query": "月球基地建设预算",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N03",
+      "split": "dev",
+      "query": "火星移民报名入口",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N04",
+      "split": "dev",
+      "query": "深空通信频段",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N05",
+      "split": "dev",
+      "query": "核聚变点火温度",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N06",
+      "split": "dev",
+      "query": "基因编辑审批人",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N07",
+      "split": "dev",
+      "query": "南极科考船名称",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N08",
+      "split": "dev",
+      "query": "海洋钻井平台编号",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N09",
+      "split": "independent",
+      "query": "自动驾驶事故责任比例",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N10",
+      "split": "independent",
+      "query": "无人机航线审批时间",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N11",
+      "split": "independent",
+      "query": "区块链共识算法",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N12",
+      "split": "independent",
+      "query": "元宇宙土地价格",
+      "type": "absent-domain",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N13",
+      "split": "independent",
+      "query": "今天午饭吃什么",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N14",
+      "split": "independent",
+      "query": "周末电影院排片",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N15",
+      "split": "independent",
+      "query": "明天篮球比赛时间",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N16",
+      "split": "independent",
+      "query": "最近咖啡豆价格",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N17",
+      "split": "independent",
+      "query": "上月旅游城市",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N18",
+      "split": "independent",
+      "query": "去年体检报告",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N19",
+      "split": "independent",
+      "query": "本周股票收益",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "N20",
+      "split": "independent",
+      "query": "昨天快递单号",
+      "type": "daily-irrelevant",
+      "expect": [],
+      "project": null,
+      "labelBasis": "人工确认数据集中不存在对应事实；未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iattachment-limit-1",
+      "split": "independent",
+      "query": "附件大小上限",
+      "type": "lexical",
+      "expect": [
+        "attachment-limit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iattachment-limit-2",
+      "split": "independent",
+      "query": "单个附件最多多大",
+      "type": "paraphrase",
+      "expect": [
+        "attachment-limit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    },
+    {
+      "id": "Iattachment-limit-3",
+      "split": "independent",
+      "query": "25 MiB 附件",
+      "type": "technical",
+      "expect": [
+        "attachment-limit"
+      ],
+      "project": null,
+      "labelBasis": "人工依据事实正文、事件时间与作用域标注，未使用任何检索引擎输出生成标签"
+    }
+  ],
+  "noise": {
+    "count": 400,
+    "template": "日常记录 {i}：与评测事实无关的普通流水"
+  }
+}
