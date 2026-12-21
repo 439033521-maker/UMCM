@@ -1,0 +1,69 @@
+{
+  "description": "UMCM 长期记忆管理 Skill：跨会话召回过去偏好/决定/项目状态；自主记录有复用价值的稳定事实、变化与纠正（用户未说「记住」也可维护）；多独立来源时自主归纳。按实际注册工具与开关走最短合法链，真实来源、精确版本、结构化声明；明确控制仍须原授权。memorySkillEnabled 只控制生成短指导，不卸载原生 Skill。",
+  "entry": "SKILL.md",
+  "host_loading": "native_skill_discovery_unverified_tool_guidance_configurable",
+  "memory_skill_guidance": {
+    "apply": "改配置后经插件卸载/重载生命周期重新 apply 注册一次，或正常停止/重新启动插件；不每轮注册/轮询",
+    "config": "memorySkillEnabled",
+    "default": false,
+    "disable_uninstall": "停用短指导设 false/省略后重载；停用/卸载原生 Skill 须用户经宿主受支持方式移除或禁用并按宿主生命周期重载，曾安装时单改配置不保证正文消失，删除目录不能撤销工具短指导；不自动清理其他目录，不声称未验证卸载成功",
+    "install_enable": "九文件按宿主受支持方式放入 Skill 目录，profile 设 memorySkillEnabled=true 后重载/重启；工具注册成功不等于原生正文已加载",
+    "native_skill_channel": "宿主原生 Skill 目录为独立通道，适配器不能直接关闭",
+    "new_deployment_example": true,
+    "omitted_in_old_profile": false,
+    "scope": "仅切换 context_lookup/memory_search 工具描述（false=Rework7 基线逐字节，true=Skill 短指导）；不合并 collaborative/observation/writePolicy/历史/Embedding，不提升权限，不增删工具",
+    "source": "SKILL.md UMCM_SHORT_GUIDANCE 标记区段，构建期生成 lib/skill-guidance.js 并以 scripts/build-skill-guidance.mjs --check 校验；运行时不逐轮读文件",
+    "states": {
+      "off_native_confirmed_unloaded": "完整对照基线",
+      "on_native_confirmed_loaded": "记载真实加载方式、版本、正文/引用可见证据，避免重复装载",
+      "on_native_unverified": "仅短指导通道已配置，不能宣称完整 Skill 已加载"
+    },
+    "type": "boolean"
+  },
+  "name": "umcm-memory-management",
+  "optional_capabilities": {
+    "collaborative": "memory_manage/memory_evidence/memory_detail，默认关闭；开启且正式协议允许时主动维护，关闭时明确请求走既有 memory_update 控制流程且不调用未注册工具",
+    "embedding": "独立可选，不由 Skill 启用",
+    "extraction": "旧可选后台提取：既有能力、默认关闭，非 M4 主路径；主运行为当前前台 Agent 语义判断+Core 确定性维护，不另起后台提取器、不每轮强制巡检。未启用/paused_no_model 为纯前台预期状态（status interpretation=expected_foreground_only），不是故障、不阻塞前台写入/归纳/维护；不删除旧数据/接口/已有配置，不强制迁移或启用，积压如实计数不伪造静稳。embedding=false 合法，不新增 embedding 前置",
+    "observation": "memory_observation，默认关闭；本地开启且 Core capabilities 协商支持时，满足自主归纳条件（任务需稳定高层认识、多合法真实独立来源、后续价值）可自主 candidates/detail/submit 形成派生认知，不要求用户再指示保存，证据不足不强制、样本不夸大；maintenance foreground 按需列出待前台核验事项（不每轮巡检，旧 Core 不支持时明确不可用不伪造空队列）；正常相关检索带 relatedMaintenance/governance 治理提示或用户要求核验此前归纳时，依 nextStep/detail/generation 取合法当前来源（memory_evidence targetMemoryId/targetRevision linked 原文）reverify，提示非事实结论、未提交不声称更新；关闭/不支持不以旧 consolidate 冒充。sources[].claim 只有 objectKey/stance 必填+qualifierKey/aspectKey，与普通事实 claim 不混用"
+  },
+  "permissions": {
+    "host": "经宿主 Skill 目录或正式工具说明可见；不注册 system prompt provider，不做请求级自动注入，不声称原生加载已验证",
+    "permanent_delete": "不在模型权限内；retire 仅停用，遗忘/删除走已有控制与所有者权限",
+    "scope": "正式 UMCM Core 唯一存储；Skill 不建第二库、不授予权限、不扩大工具权限",
+    "write": "先判断意图再按实际可用能力分支先查后写、真实来源、精确版本、scope 与回执；待摄入不伪造证据；correct 与 supersede 语义不同，retire 仅停用，遗忘/撤销走既有控制"
+  },
+  "protocol": {
+    "baseline": "2.1.0-s5-m4.2-rework7",
+    "core_version": "2.3.0-s5-m4.4-realbehavior-rework3-hotfix29",
+    "schema": "schema008",
+    "strategy_baseline": "0.4.0-m40-hotfix5"
+  },
+  "references": [
+    "references/retrieval-policy.md",
+    "references/write-policy.md",
+    "references/correction-policy.md",
+    "references/consolidation-policy.md",
+    "references/evidence-policy.md",
+    "references/examples.md",
+    "references/maintenance-policy.md"
+  ],
+  "tools": [
+    "context_lookup",
+    "memory_search",
+    "history_search",
+    "history_read",
+    "memory_update",
+    "task_list",
+    "task_get",
+    "task_update",
+    "project_list",
+    "project_bind",
+    "umcm_status",
+    "memory_manage",
+    "memory_evidence",
+    "memory_detail",
+    "memory_observation"
+  ],
+  "version": "2.3.0-s5-m4.4-realbehavior-rework3-hotfix29"
+}
