@@ -1,0 +1,81 @@
+# DSH Go profile 片段示例：启用 UMCM S3a 适配器。
+# 凭据请用 tokenFile 或环境变量，不要把 token 直接写进受版本管理的 profile。
+plugins:
+  - name: umcm-dsh-go
+    path: ./plugins/umcm-dsh-go
+    config:
+      coreUrl: http://127.0.0.1:8766
+      tokenFile: ~/.umcm/adapter.token
+      stateDir: ~/.umcm-adapter
+      host: dsh-go
+      profile: default
+      hostVersions:
+        dshGo: 1.7.0
+        dsh: 0.2.2-rc.1
+        cordis: 4.1.0
+      # Memory Skill 工具短指导（独立布尔开关）：新部署在此明确主动选择 true，
+      # context_lookup/memory_search 使用正式 Skill 简短指导描述。
+      # 旧 profile 省略该字段或设 false = M4.2 Rework7 基线描述（完整可回滚）。
+      # 它不启用/关闭协作、Observation、写策略、历史策略或 Embedding，不提升权限，
+      # 也不控制宿主原生 Skill 目录的加载（独立通道，见 README 三态说明）。
+      # 改动后须卸载/重载插件或正常停止/重新启动才生效；字符串 "true" 不是布尔值，会报错。
+      memorySkillEnabled: true
+      # 工具暴露策略：full（A-full）是正式支持模式与默认值——全部实际
+      # 启用工具直接注册；省略该字段同样为 full，升级不改变现有暴露。
+      # lazy（B-lazy）为实验模式、默认禁用，仅显式 opt-in：常驻
+      # context_lookup/memory_search/memory_update + umcm_tools loader，
+      # 其余工具按需加载，不承诺与 full 行为等价。无 hybrid 模式，
+      # 非法值明确配置错误。lazy 且宿主不支持 native registry 时启动
+      # 阶段自动 full fallback，umcm_status 的 exposure 字段报告
+      # requested/effective/fallbackReason。改动须卸载/重载或重启才生效。
+      exposureStrategy: full
+      # HF14-03 可选：lazyResidentProfile: read_only 时初始只保留
+      # context_lookup/memory_search+umcm_tools（B3），memory_update
+      # 可经 loader 加载（同 schema/权限）。省略=default 旧 lazy4（B4）。
+      # lazyResidentProfile: read_only
+      # HF12-01 可信宿主解析锚点（仅显式 opt-in lazy 时需要，full 省略；启用 lazy 时取消下一行注释）：插件经 profile link:
+      # 装入外部目录时，裸解析 @deepseek-ai/dsh-tools 跟随插件实际位置
+      # 而不在宿主依赖树上，会报模块不可解析、lazy 回退 full。锚点由
+      # 宿主 YAML 解析上下文生成，指向宿主依赖树内经核验的包入口/
+      # package.json，供插件从宿主位置解析同一原生 registry 模块；
+      # 不是待执行脚本，只接受管理员启动配置（本地绝对路径/file URL），
+      # 无环境变量覆盖。插件本身装在宿主依赖树内时可省略（保留标准
+      # 裸解析）；full 模式不因锚点缺失或路径不可用而不能启动。
+      # 以下模板复用宿主 profile 已验证的 baseUrl 解析上下文；若宿主
+      # 版本不提供 baseUrl 或该子路径不公开，改填宿主官方安装/解析
+      # 结果给出的本地绝对路径，不要硬编码猜测路径。
+      # 注意：下面是宿主 YAML !!js 表达式，必须原样保留 !!js 标签与
+      # baseUrl 上下文，不能把表达式文本写成普通字符串（那样只会得到
+      # 一段无意义文本、锚点不可用）。它在宿主解析上下文中以
+      # createRequire(baseUrl) 解析 agent-preset 包入口作为锚点；
+      # 插件再从锚点以 Node 原生 ESM 解析（import 条件优先、require
+      # 兼容回退，HF13-01）解析 @deepseek-ai/dsh-tools/pipeline，
+      # import-only 条件导出也能解析。staging/preflight 未在真实 Go
+      # 宿主运行前一律标 NOT_RUN，不得据示例宣称实机通过。
+      # nativeRegistryHostAnchor: !!js process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')
+      # 可选受信 binding（HF13-01，二选一或与锚点同时给出做一致性
+      # 核对）：若宿主侧能以其真实 ESM 上下文解析固定导出，把
+      # import.meta.resolve('@deepseek-ai/dsh-tools/pipeline') 的
+      # 结果 file URL 填入（这是解析结果值，不是表达式文本）。
+      # 安装 helper 也可在宿主包目录运行：
+      #   node --input-type=module -e "console.log(import.meta.resolve('@deepseek-ai/dsh-tools/pipeline'))"
+      # 将输出的 file:// URL 原样填入下一行并取消注释；与锚点同时
+      # 给出时两处 package root 必须一致（同名第二份拒绝加载）。
+      # nativeRegistryEntryUrl: file:///REPLACE_WITH_HOST_RESOLVED_ENTRY
+      # 可选期望宿主包版本：给出时 manifest version 不一致拒绝加载。
+      # nativeRegistryExpectedVersion: REPLACE_WITH_HOST_PACKAGE_VERSION
+      # 以下为互不合并的独立开关（默认均关闭，按需由所有者另行开启）：
+      # collaborativeEnabled: false
+      # observationEnabled: false
+      # 默认拒绝模型写操作；如需开启，必须同时给出授权短语。
+      writePolicy: deny
+      writeAuthorizationPhrases: []
+      historyOriginalPolicy: deny
+      batchIntervalMs: 1000
+      uploadTimeoutMs: 2000
+      toolTimeoutMs: 2500
+      backoffMinMs: 5000
+      backoffMaxMs: 30000
+      logLevel: info
+      # 实机验收时打开：
+      # evidenceDir: ~/.umcm-adapter/evidence
