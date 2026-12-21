@@ -1,0 +1,39 @@
+{
+  "_comment": "Go profile 生成 spec 示例（HF29 S0：runId/profile/sourceId 全部由本轮集中 spec 派生，禁止照抄旧轮 hf13 等写死值；F/N/L 同一 spec）：testRoot 是本轮独立私有目录（新建空目录或不存在；生成器只在其内写受管产物，拒 symlink/未受管/他 run 内容）。三组 profile/skill/state/session/storage 根在 testRoot/groups/<组>/ 内派生，不再逐组填路径。hostSkillRoots 填宿主内置 preset Skill 根（用宿主路径接口取得，不照搬旧 profile；不得含 UMCM）。adapterPackageDir 指本轮正式 Adapter 包（package.json link dependency）。A-full 不需要 nativeRegistryHostAnchor；B 组可选 lazyResidentProfile=read_only 生成 B3（初始 context_lookup/memory_search/umcm_tools，memory_update 可加载），省略为 B4 旧 lazy4；B-lazy 必须填 nativeRegistryHostAnchor 或 nativeRegistryEntryUrl（宿主接入）。standard.inherited 从已验证 standard 基线继承：模型/权限/collaborative/observation；writeAuthorizationPhrases 只填数量或原文（生成器只记数量、永不导出）。token 只用 tokenFile（须在本组目录内），不写明文。",
+  "runId": "<runId>",
+  "testRoot": "<testRoot>",
+  "hostSkillRoots": ["<host-preset-skills-root>"],
+  "adapterPackageDir": "<adapter-package-dir>",
+  "commonSkills": [
+    { "name": "example-common-skill", "sourceDir": "<common-skill-source-dir>" }
+  ],
+  "expectedWorkerState": "paused_no_model",
+  "standard": {
+    "inherited": {
+      "model": "<standard 基线实际模型 id，如 DeepSeek V4.1 Flash High 对应值>",
+      "writePolicy": "human_turn",
+      "writeAuthorizationPhrasesCount": 1,
+      "historyOriginalPolicy": "deny",
+      "collaborativeEnabled": true,
+      "observationEnabled": true
+    }
+  },
+  "groups": {
+    "A": {
+      "coreUrl": "http://127.0.0.1:18766",
+      "sourceId": "<sourceId-A>",
+      "sourceBindings": { "adapterSourceId": "<sourceId-A>" },
+      "exposureStrategy": "full",
+      "tokenFile": "<testRoot>/groups/A/profile/adapter.token"
+    },
+    "B": {
+      "coreUrl": "http://127.0.0.1:18767",
+      "sourceId": "<sourceId-B>",
+      "sourceBindings": { "adapterSourceId": "<sourceId-B>" },
+      "exposureStrategy": "lazy",
+      "nativeRegistryHostAnchor": "<按宿主接入填写的宿主解析锚点，或改用 nativeRegistryEntryUrl>",
+      "tokenFile": "<testRoot>/groups/B/profile/adapter.token"
+    },
+    "D": {}
+  }
+}
