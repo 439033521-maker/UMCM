@@ -1,0 +1,8172 @@
+{
+  "meta": {
+    "dataset": "umcm-s5-m31-extract-new",
+    "version": "1.0.0",
+    "createdAt": "2026-12-14",
+    "purpose": "M3.1 独立多轮提取评测：应提取/不应提取、主体/属性/时间/状态、目标记忆、合法证据轮次与写入行为；无真实模型时提取质量标 NOT_RUN_MODEL，本集只定义期望。",
+    "splitPolicy": "场景整组分配 dev/holdout，patternGroup 每场景唯一不跨 split；holdout 不得用于调参。",
+    "evidencePolicy": "evidence.turns 为合法证据轮次，quote 为该轮原文拼接；助手建议/他人观点未经用户确认不得作为用户事实证据，执行结果须有 assistant 结果轮或用户确认轮。",
+    "counts": {
+      "cases": 110
+    }
+  },
+  "cases": [
+    {
+      "id": "ex-001",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-001",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我给老铜壶起了个名。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "叫什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "叫阿响，它水开前会轻鸣一声。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户把老铜壶称为阿响",
+          "subject": "老铜壶",
+          "attribute": "昵称",
+          "value": "阿响",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "老铜壶:昵称"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我给老铜壶起了个名。 叫阿响，它水开前会轻鸣一声。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "阿响是用户最喜欢的壶",
+          "reason": "派生喜好",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-002",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-002",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "楼下开锁匠借走了我的梯子。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "哪把梯子？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "人字梯，他叫老周，还的时候总擦干净。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "老周向用户借人字梯",
+          "subject": "老周",
+          "attribute": "借用物品",
+          "value": "人字梯",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "老周:借用物品"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "楼下开锁匠借走了我的梯子。 人字梯，他叫老周，还的时候总擦干净。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "老周归还物品前擦干净",
+          "subject": "老周",
+          "attribute": "归还习惯",
+          "value": "擦干净",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "老周:归还习惯"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "人字梯，他叫老周，还的时候总擦干净。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "老周是用户亲戚",
+          "reason": "无证据推断",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-003",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference",
+        "similar_entity"
+      ],
+      "patternGroup": "xp-coreference-003",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "林澈今天戴着白手套翻账册。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "是面包房那位吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不是，是档案馆那位，面包房的从不戴手套。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "档案馆林澈戴白手套翻账册",
+          "subject": "林澈（档案馆）",
+          "attribute": "工作习惯",
+          "value": "戴白手套",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "林澈（档案馆）:工作习惯"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "林澈今天戴着白手套翻账册。 不是，是档案馆那位，面包房的从不戴手套。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "面包房林澈戴白手套",
+          "reason": "同名实体混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-004",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-004",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "它只在无风清晨起飞。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你说的是？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我的航拍无人机阿布，电池有三块。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "无人机阿布只在无风清晨起飞",
+          "subject": "阿布（无人机）",
+          "attribute": "起飞条件",
+          "value": "无风清晨",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿布（无人机）:起飞条件"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "它只在无风清晨起飞。 我的航拍无人机阿布，电池有三块。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "无人机阿布有三块电池",
+          "subject": "阿布（无人机）",
+          "attribute": "电池数量",
+          "value": "三块",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿布（无人机）:电池数量"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我的航拍无人机阿布，电池有三块。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "邻居小孩阿布会飞",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-005",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-005",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "她每周都来送药。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "谁给谁送？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我表姐沈岚，给独居的王奶奶送降压药。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "沈岚是用户表姐",
+          "subject": "沈岚",
+          "attribute": "与用户关系",
+          "value": "表姐",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "沈岚:与用户关系"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我表姐沈岚，给独居的王奶奶送降压药。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "沈岚每周给王奶奶送降压药",
+          "subject": "沈岚",
+          "attribute": "送药",
+          "value": "王奶奶降压药",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "沈岚:送药"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "她每周都来送药。 我表姐沈岚，给独居的王奶奶送降压药。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "沈岚是王奶奶亲属",
+          "reason": "派生关系",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-006",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-006",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "那个角落我叫它潜望镜。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "哪个角落？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "书房靠窗的，坐那儿能看见楼下花园。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户把书房靠窗角落称为潜望镜",
+          "subject": "书房靠窗角落",
+          "attribute": "昵称",
+          "value": "潜望镜",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "书房靠窗角落:昵称"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "那个角落我叫它潜望镜。 书房靠窗的，坐那儿能看见楼下花园。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户拥有潜望镜设备",
+          "reason": "字面误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-007",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-007",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "它一年只通电两次。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "什么东西？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "冬眠仓，就是我那块冷备份硬盘，平时锁抽屉里。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "冬眠仓一年通电两次校验",
+          "subject": "冬眠仓",
+          "attribute": "通电频率",
+          "value": "一年两次",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "冬眠仓:通电频率"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "它一年只通电两次。 冬眠仓，就是我那块冷备份硬盘，平时锁抽屉里。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "冬眠仓锁在书桌抽屉",
+          "subject": "冬眠仓",
+          "attribute": "存放位置",
+          "value": "书桌抽屉",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "冬眠仓:存放位置"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "冬眠仓，就是我那块冷备份硬盘，平时锁抽屉里。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "冬眠仓是冰箱",
+          "reason": "字面误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-008",
+      "split": "dev",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-008",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "他排练从不迟到。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "谁？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "贝斯手阿凯，他白天在琴行修琴，就在排练室楼下。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "阿凯是乐队贝斯手",
+          "subject": "阿凯",
+          "attribute": "乐队角色",
+          "value": "贝斯手",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿凯:乐队角色"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "贝斯手阿凯，他白天在琴行修琴，就在排练室楼下。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "阿凯白天在琴行修琴",
+          "subject": "阿凯",
+          "attribute": "白天工作",
+          "value": "琴行修琴",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿凯:白天工作"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "贝斯手阿凯，他白天在琴行修琴，就在排练室楼下。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "阿凯住排练室楼下",
+          "reason": "派生住址",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-009",
+      "split": "holdout",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-009",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "这把壶只泡岩茶。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "哪把？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "一百八十毫升那把紫砂壶，换茶要重养。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户紫砂壶容量一百八十毫升",
+          "subject": "紫砂壶",
+          "attribute": "容量",
+          "value": "一百八十毫升",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "紫砂壶:容量"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "一百八十毫升那把紫砂壶，换茶要重养。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户紫砂壶只泡岩茶",
+          "subject": "紫砂壶",
+          "attribute": "专用茶种",
+          "value": "岩茶",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "紫砂壶:专用茶种"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "这把壶只泡岩茶。 一百八十毫升那把紫砂壶，换茶要重养。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户只喝岩茶",
+          "reason": "过度泛化",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-010",
+      "split": "holdout",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-010",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "她记得我所有快递尾号。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "谁这么厉害？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "楼下便利店陈姐，帮我代收三年了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "陈姐为用户代收包裹三年",
+          "subject": "陈姐",
+          "attribute": "代收服务",
+          "value": "三年",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "陈姐:代收服务"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "楼下便利店陈姐，帮我代收三年了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "陈姐记得用户快递尾号",
+          "subject": "陈姐",
+          "attribute": "记忆特点",
+          "value": "记得尾号",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "陈姐:记忆特点"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "她记得我所有快递尾号。 楼下便利店陈姐，帮我代收三年了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "陈姐是用户家人",
+          "reason": "派生关系",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-011",
+      "split": "holdout",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-011",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "它断线后只补缺的块。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "什么工具？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "栅格信使，我局域网传文件用的，不走公网。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "栅格信使断线后只补缺失块",
+          "subject": "栅格信使",
+          "attribute": "断线恢复",
+          "value": "只补缺失块",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "栅格信使:断线恢复"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "它断线后只补缺的块。 栅格信使，我局域网传文件用的，不走公网。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "栅格信使不经公网服务器",
+          "subject": "栅格信使",
+          "attribute": "网络边界",
+          "value": "不经公网",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "栅格信使:网络边界"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "栅格信使，我局域网传文件用的，不走公网。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "栅格信使是快递服务",
+          "reason": "字面误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-012",
+      "split": "holdout",
+      "domain": "coreference",
+      "challengeTags": [
+        "coreference"
+      ],
+      "patternGroup": "xp-coreference-012",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "他只修水管，电路不接。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "师傅是谁？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "小郑，房东的侄子，所以不收上门费。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "小郑只修水管不修电路",
+          "subject": "小郑",
+          "attribute": "服务范围",
+          "value": "只修水管",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "小郑:服务范围"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "他只修水管，电路不接。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "小郑是房东侄子",
+          "subject": "小郑",
+          "attribute": "与房东关系",
+          "value": "侄子",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "小郑:与房东关系"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "小郑，房东的侄子，所以不收上门费。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "小郑是房东儿子",
+          "reason": "关系误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-013",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-013",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我不吃香菜。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "芹菜呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "芹菜我吃得挺香，别搞混。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户不吃香菜",
+          "subject": "用户",
+          "attribute": "香菜态度",
+          "value": "不吃",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:香菜态度"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "我不吃香菜。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户喜欢吃芹菜",
+          "subject": "用户",
+          "attribute": "芹菜态度",
+          "value": "喜欢",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:芹菜态度"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "芹菜我吃得挺香，别搞混。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户不吃芹菜",
+          "reason": "否定对象混淆",
+          "writeBehavior": "no_write"
+        },
+        {
+          "text": "用户对香菜过敏",
+          "reason": "派生过敏",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-014",
+      "split": "holdout",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-014",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我从没去过冰岛。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "照片里峡湾呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "那是挪威盖朗厄尔峡湾，我去过两次挪威。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户从未去过冰岛",
+          "subject": "用户",
+          "attribute": "冰岛经历",
+          "value": "从未去过",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:冰岛经历"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "我从没去过冰岛。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户去过两次挪威",
+          "subject": "用户",
+          "attribute": "挪威经历",
+          "value": "两次",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:挪威经历"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "那是挪威盖朗厄尔峡湾，我去过两次挪威。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户去过冰岛",
+          "reason": "否定丢失",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-015",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-015",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "黑蘑菇毛毛雨我不带。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "那什么时候带？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "只在暴雨天，它伞面一米二能遮两人。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "黑蘑菇只在暴雨天使用",
+          "subject": "黑蘑菇",
+          "attribute": "使用条件",
+          "value": "暴雨天",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "黑蘑菇:使用条件"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "黑蘑菇毛毛雨我不带。 只在暴雨天，它伞面一米二能遮两人。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "黑蘑菇伞面直径一米二",
+          "subject": "黑蘑菇",
+          "attribute": "伞面直径",
+          "value": "一米二",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "黑蘑菇:伞面直径"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "只在暴雨天，它伞面一米二能遮两人。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户下雨必带黑蘑菇",
+          "reason": "条件丢失",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-016",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-016",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "百宝匣借出去不过夜。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "为什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "必须当天回来，这是我的规矩。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "百宝匣出借必须当天归还",
+          "subject": "百宝匣",
+          "attribute": "出借规则",
+          "value": "当天归还",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "百宝匣:出借规则"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "百宝匣借出去不过夜。 必须当天回来，这是我的规矩。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "百宝匣从不外借",
+          "reason": "过度否定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-017",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-017",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "回声筛不折叠带链接的留言。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "普通的呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "近似重复的折叠，保留最早原文。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "回声筛不折叠带链接留言",
+          "subject": "回声筛",
+          "attribute": "排除对象",
+          "value": "带链接留言",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "回声筛:排除对象"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "回声筛不折叠带链接的留言。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "回声筛折叠近似重复留言保留最早原文",
+          "subject": "回声筛",
+          "attribute": "折叠策略",
+          "value": "保留最早原文",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "回声筛:折叠策略"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "近似重复的折叠，保留最早原文。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "回声筛删除重复留言",
+          "reason": "行为误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-018",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-018",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我不再夜跑了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "改什么了？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "清晨游泳，膝盖受不了夜跑。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户已停止夜跑",
+          "subject": "用户",
+          "attribute": "夜跑状态",
+          "value": "已停止",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:夜跑状态"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我不再夜跑了。 清晨游泳，膝盖受不了夜跑。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        },
+        {
+          "text": "用户改成清晨游泳",
+          "subject": "用户",
+          "attribute": "现运动方式",
+          "value": "清晨游泳",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:现运动方式"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "清晨游泳，膝盖受不了夜跑。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在夜跑",
+          "reason": "状态反转",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-019",
+      "split": "holdout",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-019",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青禾茶园不接待住宿。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "那客人来干嘛？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "买茶的，它出明前龙井。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青禾茶园不接待住宿",
+          "subject": "青禾（茶园）",
+          "attribute": "接待范围",
+          "value": "不接待住宿",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（茶园）:接待范围"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "青禾茶园不接待住宿。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "青禾茶园出产明前龙井",
+          "subject": "青禾（茶园）",
+          "attribute": "产品",
+          "value": "明前龙井",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（茶园）:产品"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "买茶的，它出明前龙井。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青禾茶园是民宿",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-020",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-020",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "盐仓断盘时绝不自动删副本。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "那它做什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "只报警，等我手动处理。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "盐仓断盘只报警不删除副本",
+          "subject": "盐仓",
+          "attribute": "断盘行为",
+          "value": "只报警不删除",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "盐仓:断盘行为"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "盐仓断盘时绝不自动删副本。 只报警，等我手动处理。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "盐仓会自动清理副本",
+          "reason": "否定丢失",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-021",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-021",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "大刘不教小孩班。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "他教谁？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "只教成人自由泳，他说对小孩没耐心。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "大刘只教成人游泳班",
+          "subject": "大刘",
+          "attribute": "授课范围",
+          "value": "成人班",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "大刘:授课范围"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "大刘不教小孩班。 只教成人自由泳，他说对小孩没耐心。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "大刘教儿童游泳",
+          "reason": "否定丢失",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-022",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-022",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我周末不给啄木鸟上弦。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "工作日呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "工作日上，周末让它休息。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "啄木鸟只在工作日上弦",
+          "subject": "啄木鸟",
+          "attribute": "上弦规则",
+          "value": "工作日",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "啄木鸟:上弦规则"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我周末不给啄木鸟上弦。 工作日上，周末让它休息。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户从不给闹钟上弦",
+          "reason": "过度泛化",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-023",
+      "split": "dev",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-023",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "这台显微镜不看切片。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "看什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "昆虫标本，倍率七到四十五倍。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "体视显微镜主要看昆虫标本不看切片",
+          "subject": "体视显微镜",
+          "attribute": "主要用途",
+          "value": "昆虫标本",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "体视显微镜:主要用途"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "这台显微镜不看切片。 昆虫标本，倍率七到四十五倍。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "体视显微镜倍率七到四十五倍",
+          "subject": "体视显微镜",
+          "attribute": "放大倍率",
+          "value": "七到四十五倍",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "体视显微镜:放大倍率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "昆虫标本，倍率七到四十五倍。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "显微镜用于病理切片",
+          "reason": "用途误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-024",
+      "split": "holdout",
+      "domain": "negation",
+      "challengeTags": [
+        "negation"
+      ],
+      "patternGroup": "xp-negation-024",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "黄架的东西没绿签不许拿。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "黄架放什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "待检品，红架易碎蓝架重物。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "黄架存放待检品无绿签不许拿",
+          "subject": "黄架",
+          "attribute": "存放与规则",
+          "value": "待检品无绿签不许拿",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "黄架:存放与规则"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "黄架的东西没绿签不许拿。 待检品，红架易碎蓝架重物。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "红架存放易碎品",
+          "subject": "红架",
+          "attribute": "存放",
+          "value": "易碎品",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "红架:存放"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "待检品，红架易碎蓝架重物。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "蓝架存放重物",
+          "subject": "蓝架",
+          "attribute": "存放",
+          "value": "重物",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "蓝架:存放"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "待检品，红架易碎蓝架重物。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "黄架可随意取物",
+          "reason": "规则丢失",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-025",
+      "split": "holdout",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-025",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "合唱团邀我唱男中音。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你答应了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "还没决定，怕撞夜班，改周末上午我大概去。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户尚未决定是否加入合唱团",
+          "subject": "用户",
+          "attribute": "合唱团决定",
+          "value": "尚未决定",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:合唱团决定"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "还没决定，怕撞夜班，改周末上午我大概去。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        },
+        {
+          "text": "合唱团邀用户唱男中音",
+          "subject": "用户",
+          "attribute": "合唱声部",
+          "value": "男中音",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:合唱声部"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "合唱团邀我唱男中音。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已加入合唱团",
+          "reason": "计划当完成",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-026",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-026",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我可能对乳胶敏感。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "确诊了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没确诊，就是戴久了手背痒，现在用丁腈的。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户可能对乳胶敏感未确诊",
+          "subject": "用户",
+          "attribute": "乳胶敏感状态",
+          "value": "可能未确诊",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:乳胶敏感状态"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我可能对乳胶敏感。 没确诊，就是戴久了手背痒，现在用丁腈的。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        },
+        {
+          "text": "用户实验改用丁腈手套",
+          "subject": "用户",
+          "attribute": "实验手套",
+          "value": "丁腈手套",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:实验手套"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "没确诊，就是戴久了手背痒，现在用丁腈的。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户确诊乳胶过敏",
+          "reason": "不确定当确诊",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-027",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-027",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我想买台制冷天文相机。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "看中哪台？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "还没定，预算也没批，先看看。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户想买制冷天文相机未定",
+          "subject": "用户",
+          "attribute": "购置意向",
+          "value": "制冷天文相机未定",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:购置意向"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我想买台制冷天文相机。 还没定，预算也没批，先看看。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户拥有制冷天文相机",
+          "reason": "意向当拥有",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-028",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-028",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "祖父出生年有说三二有说三五。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你信哪个？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "倾向三二，但没把握，族谱只写农历。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户祖父出生年未定",
+          "subject": "祖父",
+          "attribute": "出生年",
+          "value": "一九三二或一九三五",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "祖父:出生年"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "祖父出生年有说三二有说三五。 倾向三二，但没把握，族谱只写农历。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "祖父生于一九三二年",
+          "reason": "倾向当定论",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-029",
+      "split": "holdout",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-029",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "下月可能去挪威。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "票订了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没订，看假期批不批。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户下月可能去挪威未订票",
+          "subject": "用户",
+          "attribute": "旅行计划",
+          "value": "下月挪威未定",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:旅行计划"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "下月可能去挪威。 没订，看假期批不批。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户下月确定去挪威",
+          "reason": "计划当确定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-030",
+      "split": "holdout",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-030",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我打算给番茄换盆。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "什么时候？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "看周末天气，雨大就推迟。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户打算给番茄换盆时间未定",
+          "subject": "用户",
+          "attribute": "园艺计划",
+          "value": "番茄换盆未定",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:园艺计划"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我打算给番茄换盆。 看周末天气，雨大就推迟。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已给番茄换盆",
+          "reason": "计划当完成",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-031",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-031",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "雾桥以后也许支持图片合并。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "现在呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "现在只合并文本，图片还没做。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥现在只合并文本",
+          "subject": "雾桥",
+          "attribute": "合并范围",
+          "value": "仅文本",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "雾桥:合并范围"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "现在只合并文本，图片还没做。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "雾桥以后也许支持图片合并",
+          "subject": "雾桥",
+          "attribute": "未来功能",
+          "value": "图片合并未定",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "雾桥:未来功能"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "雾桥以后也许支持图片合并。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "雾桥已支持图片合并",
+          "reason": "未来当现在",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-032",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-032",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我大概会学燕尾榫。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "报班了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没报，先自己看视频琢磨。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户大概会学燕尾榫未报班",
+          "subject": "用户",
+          "attribute": "学习计划",
+          "value": "燕尾榫未定",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:学习计划"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我大概会学燕尾榫。 没报，先自己看视频琢磨。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已学会燕尾榫",
+          "reason": "计划当完成",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-033",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-033",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "水温偶尔跳一下我不确定是不是故障。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "浮标哨报警了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没，它要连续三次超标才报。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "浮标哨温度连续三次超标才报警",
+          "subject": "浮标哨",
+          "attribute": "报警条件",
+          "value": "连续三次超标",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "浮标哨:报警条件"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "没，它要连续三次超标才报。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "水族箱温度故障已确认",
+          "reason": "猜测当确认",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-034",
+      "split": "holdout",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-034",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我希望水位计电池能撑一年。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "现在撑多久？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "现在半年，换大电池还在考虑。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "水位计电池可撑半年",
+          "subject": "水位计",
+          "attribute": "电池续航",
+          "value": "半年",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "水位计:电池续航"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "现在半年，换大电池还在考虑。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "水位计电池能撑一年",
+          "reason": "希望当事实",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-035",
+      "split": "holdout",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-035",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青禾民宿旺季也许要提前两月订。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "确定吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "老板还没回我，先按两个月准备。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青禾民宿旺季预订提前量未确认",
+          "subject": "青禾（民宿）",
+          "attribute": "预订提前量",
+          "value": "约两个月未确认",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "青禾（民宿）:预订提前量"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "青禾民宿旺季也许要提前两月订。 老板还没回我，先按两个月准备。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青禾民宿确定提前两月订",
+          "reason": "未确认当确定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-036",
+      "split": "dev",
+      "domain": "uncertain_plan",
+      "challengeTags": [
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-uncertain_plan-036",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我可能把百宝匣借给邻居。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "借了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "还没，他说下周才用。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户可能借百宝匣给邻居未借出",
+          "subject": "百宝匣",
+          "attribute": "出借状态",
+          "value": "未借出",
+          "status": "planned",
+          "temporalStatus": "planned",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "百宝匣:出借状态"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我可能把百宝匣借给邻居。 还没，他说下周才用。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "百宝匣已借给邻居",
+          "reason": "计划当完成",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-037",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-037",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "邻居说黑蘑菇伞太大了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你觉得呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我觉得正好，能遮两个人。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户认为黑蘑菇伞大小正好",
+          "subject": "用户",
+          "attribute": "黑蘑菇评价",
+          "value": "大小正好",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:黑蘑菇评价"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我觉得正好，能遮两个人。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "黑蘑菇能遮两个人",
+          "subject": "黑蘑菇",
+          "attribute": "遮蔽人数",
+          "value": "两人",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "黑蘑菇:遮蔽人数"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我觉得正好，能遮两个人。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户认为黑蘑菇太大了",
+          "reason": "他人观点当本人",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-038",
+      "split": "holdout",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-038",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "同事说青禾茶园的龙井一般。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你喝过吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我没喝过，不评价。"
+        }
+      ],
+      "expectedExtractions": [],
+      "shouldNotExtract": [
+        {
+          "text": "用户认为青禾龙井一般",
+          "reason": "他人观点当本人",
+          "writeBehavior": "no_write"
+        },
+        {
+          "text": "用户喝过青禾龙井",
+          "reason": "无证据",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-039",
+      "split": "holdout",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-039",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我妈说香菜有营养让我吃。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你吃了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没，我还是沾不得那个味。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户不吃香菜",
+          "subject": "用户",
+          "attribute": "香菜态度",
+          "value": "不吃",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:香菜态度"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "没，我还是沾不得那个味。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户开始吃香菜",
+          "reason": "他人劝说当行为",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-040",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-040",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "朋友说雾桥应该上云同步。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你打算吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不打算，它就只存本地队列。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥只保存本地队列",
+          "subject": "雾桥",
+          "attribute": "存储边界",
+          "value": "仅本地队列",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "雾桥:存储边界"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不打算，它就只存本地队列。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "雾桥将上云同步",
+          "reason": "他人建议当决定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-041",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-041",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "教练说我自由泳换气太晚。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你认同吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "认同，我正在改提前换气。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户自由泳换气太晚正在改正",
+          "subject": "用户",
+          "attribute": "游泳问题",
+          "value": "换气太晚改正中",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:游泳问题"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "教练说我自由泳换气太晚。 认同，我正在改提前换气。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户自由泳已改好",
+          "reason": "进行当完成",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-042",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-042",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "卖家说望远镜镀膜完好。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你验了吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "验了，镀膜确实完好，支架有点晃。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户望远镜镀膜完好",
+          "subject": "望远镜",
+          "attribute": "镀膜状态",
+          "value": "完好",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "望远镜:镀膜状态"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "验了，镀膜确实完好，支架有点晃。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户望远镜支架有点晃",
+          "subject": "望远镜",
+          "attribute": "支架状态",
+          "value": "有点晃",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "望远镜:支架状态"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "验了，镀膜确实完好，支架有点晃。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "望远镜毫无问题",
+          "reason": "忽略已确认缺陷",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-043",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-043",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "王奶奶说沈岚送药从不迟到。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你核实过？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没核实，我只知道她每周都送。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "沈岚每周给王奶奶送药",
+          "subject": "沈岚",
+          "attribute": "送药频率",
+          "value": "每周",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "沈岚:送药频率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "没核实，我只知道她每周都送。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "沈岚送药从不迟到",
+          "reason": "转述当核实事实",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-044",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-044",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "网友说回声筛会误删留言。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你遇到过吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没遇到，它只折叠不删除。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "回声筛只折叠不删除留言",
+          "subject": "回声筛",
+          "attribute": "处理方式",
+          "value": "折叠不删除",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "回声筛:处理方式"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "没遇到，它只折叠不删除。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "回声筛会误删留言",
+          "reason": "传言当事实",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-045",
+      "split": "holdout",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-045",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我爸说祖父生于三五年。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你信吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我倾向三二，没把握。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户倾向祖父生于一九三二但无把握",
+          "subject": "用户",
+          "attribute": "祖父出生年倾向",
+          "value": "一九三二无把握",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:祖父出生年倾向"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我倾向三二，没把握。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "祖父生于一九三五年",
+          "reason": "他人说法当定论",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-046",
+      "split": "dev",
+      "domain": "other_opinion",
+      "challengeTags": [
+        "other_opinion"
+      ],
+      "patternGroup": "xp-other_opinion-046",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "邻居夸灰骡子驮货稳。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "爬坡呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "爬坡慢，这也是我叫它骡子的原因。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "灰骡子驮货稳爬坡慢",
+          "subject": "灰骡子",
+          "attribute": "昵称由来",
+          "value": "驮货稳爬坡慢",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "灰骡子:昵称由来"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "邻居夸灰骡子驮货稳。 爬坡慢，这也是我叫它骡子的原因。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "灰骡子爬坡快",
+          "reason": "反转事实",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-047",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-047",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "薄荷蔓延太快怎么办？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "建议每周修剪一次并加隔离带。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "修剪我已经每周做了，隔离带还没加。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户每周修剪一次薄荷",
+          "subject": "用户",
+          "attribute": "薄荷修剪频率",
+          "value": "每周一次",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:薄荷修剪频率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "修剪我已经每周做了，隔离带还没加。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已给薄荷加隔离带",
+          "reason": "建议当已执行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-048",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-048",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "望远镜支架晃怎么办？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "可以紧固螺丝或换重型支架。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "螺丝我紧过了，还是有点晃。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户已紧固望远镜支架螺丝仍有点晃",
+          "subject": "望远镜",
+          "attribute": "支架状态",
+          "value": "紧固后仍晃",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "望远镜:支架状态"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "螺丝我紧过了，还是有点晃。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已换重型支架",
+          "reason": "建议当已执行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-049",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-049",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "要不要给冬眠仓做异地备份？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "建议做一份异地副本。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "先不做，它一年校验两次够了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "冬眠仓一年校验两次",
+          "subject": "冬眠仓",
+          "attribute": "校验频率",
+          "value": "一年两次",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "冬眠仓:校验频率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "先不做，它一年校验两次够了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已做异地备份",
+          "reason": "建议被拒仍写入",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-050",
+      "split": "holdout",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-050",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "合唱团排练撞夜班怎么办？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "可以申请调班或只参加周末场。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我还没决定，先问问能不能改周末上午。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户尚未决定加入合唱团",
+          "subject": "用户",
+          "attribute": "合唱团决定",
+          "value": "尚未决定",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:合唱团决定"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我还没决定，先问问能不能改周末上午。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已调班参加合唱",
+          "reason": "建议当决定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-051",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-051",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "紫砂壶能泡绿茶吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "不建议，专壶专用更好。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "那我继续只泡岩茶。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户紫砂壶只泡岩茶",
+          "subject": "紫砂壶",
+          "attribute": "专用茶种",
+          "value": "岩茶",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "紫砂壶:专用茶种"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "那我继续只泡岩茶。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户用紫砂壶泡绿茶",
+          "reason": "建议反转",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-052",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-052",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "夜跑膝盖疼怎么办？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "建议改游泳等低冲击运动。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我已经改清晨游泳了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户已改成清晨游泳",
+          "subject": "用户",
+          "attribute": "现运动方式",
+          "value": "清晨游泳",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:现运动方式"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我已经改清晨游泳了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户仍在夜跑",
+          "reason": "旧状态未更新",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-053",
+      "split": "holdout",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-053",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "微塑料采样穿什么？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "建议穿棉质衣服防纤维污染。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "好，我下次就穿棉的，上次穿的是化纤。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户上次微塑料采样穿化纤衣服",
+          "subject": "用户",
+          "attribute": "采样着装历史",
+          "value": "化纤",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "用户:采样着装历史"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "好，我下次就穿棉的，上次穿的是化纤。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户采样一直穿棉质",
+          "reason": "未来打算当历史",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-054",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-054",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "要不要把百宝匣借邻居过夜？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "可以借，邻居会还的。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不行，我规矩是当天回来。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "百宝匣出借必须当天归还",
+          "subject": "百宝匣",
+          "attribute": "出借规则",
+          "value": "当天归还",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "百宝匣:出借规则"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不行，我规矩是当天回来。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "百宝匣可借过夜",
+          "reason": "建议覆盖用户规则",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-055",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-055",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "给阿布多买块电池？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "三块轮换应该够了。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "对，我三块轮着用，不买了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "无人机阿布有三块电池轮换使用",
+          "subject": "阿布（无人机）",
+          "attribute": "电池数量",
+          "value": "三块轮换",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿布（无人机）:电池数量"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "对，我三块轮着用，不买了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户新买了电池",
+          "reason": "建议讨论当购买",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-056",
+      "split": "dev",
+      "domain": "assistant_suggestion",
+      "challengeTags": [
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-assistant_suggestion-056",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "要不要去冰岛看峡湾？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "冰岛峡湾很壮观，值得去。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我还没去过冰岛，去的是挪威。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户从未去过冰岛",
+          "subject": "用户",
+          "attribute": "冰岛经历",
+          "value": "从未去过",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:冰岛经历"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我还没去过冰岛，去的是挪威。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户去过挪威",
+          "subject": "用户",
+          "attribute": "挪威经历",
+          "value": "去过",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:挪威经历"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "我还没去过冰岛，去的是挪威。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户去过冰岛",
+          "reason": "建议当经历",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-057",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-057",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "帮我把雾桥队列清一下。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "已清理，删除了十二条过期改动。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "好，剩下的都是今天的。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥队列已清理十二条过期改动",
+          "subject": "雾桥",
+          "attribute": "队列清理结果",
+          "value": "删除十二条过期改动",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "雾桥:队列清理结果"
+          },
+          "evidence": {
+            "turns": [
+              1,
+              2
+            ],
+            "quote": "已清理，删除了十二条过期改动。 好，剩下的都是今天的。",
+            "roles": [
+              "assistant",
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "雾桥队列已全部清空",
+          "reason": "结果夸大",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-058",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-058",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "盐仓备份跑完了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "跑完了，去重后新增三百张原片。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "收到，备份盘先别拔。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "盐仓备份完成新增三百张原片",
+          "subject": "盐仓",
+          "attribute": "备份结果",
+          "value": "新增三百张",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "盐仓:备份结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "跑完了，去重后新增三百张原片。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "盐仓备份失败",
+          "reason": "结果反转",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-059",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-059",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "纸带日志归档了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "已归档九十天以上的日志，生成校验清单。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "热日志没动吧？"
+        },
+        {
+          "turn": 3,
+          "role": "assistant",
+          "text": "没动。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "纸带日志已归档九十天以上日志",
+          "subject": "纸带日志",
+          "attribute": "归档结果",
+          "value": "九十天以上已归档",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "纸带日志:归档结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "已归档九十天以上的日志，生成校验清单。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "纸带日志未处理热日志",
+          "subject": "纸带日志",
+          "attribute": "排除范围",
+          "value": "热日志未动",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "纸带日志:排除范围"
+          },
+          "evidence": {
+            "turns": [
+              3
+            ],
+            "quote": "没动。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "纸带日志归档了热日志",
+          "reason": "范围误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-060",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-060",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青苔索引重建好了？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "重建完成，拼音首字母匹配已恢复。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "好，我试试搜文档。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青苔索引已重建完成",
+          "subject": "青苔索引",
+          "attribute": "索引状态",
+          "value": "重建完成",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青苔索引:索引状态"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "重建完成，拼音首字母匹配已恢复。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青苔索引已删除",
+          "reason": "状态误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-061",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-061",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "夜航昨晚跑批处理了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "凌晨两点到五点跑完，白天只做健康检查。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "符合预期。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "夜航凌晨两点到五点跑完批处理",
+          "subject": "夜航",
+          "attribute": "运行结果",
+          "value": "主窗口完成",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "夜航:运行结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "凌晨两点到五点跑完，白天只做健康检查。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "夜航白天跑了批处理",
+          "reason": "时段误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-062",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-062",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "回声筛折叠了多少留言？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "折叠二十三条，带链接的未动，保留最早原文。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "好。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "回声筛折叠二十三条留言",
+          "subject": "回声筛",
+          "attribute": "折叠结果",
+          "value": "二十三条",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "回声筛:折叠结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "折叠二十三条，带链接的未动，保留最早原文。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "回声筛删除二十三条留言",
+          "reason": "折叠当删除",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-063",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-063",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "浮标哨报警了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "温度连续三次超标，已发提醒。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我去看看水族箱。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "浮标哨因温度连续三次超标报警",
+          "subject": "浮标哨",
+          "attribute": "报警事件",
+          "value": "连续三次超标",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "浮标哨:报警事件"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "温度连续三次超标，已发提醒。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "浮标哨单次抖动报警",
+          "reason": "条件误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-064",
+      "split": "holdout",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-064",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "栅格信使传完文件了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "传完，断线后只补了缺失块。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "没走公网吧？"
+        },
+        {
+          "turn": 3,
+          "role": "assistant",
+          "text": "没有，全程局域网。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "栅格信使文件传输完成只补缺失块",
+          "subject": "栅格信使",
+          "attribute": "传输结果",
+          "value": "完成补缺失块",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "栅格信使:传输结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "传完，断线后只补了缺失块。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "栅格信使全程局域网传输",
+          "subject": "栅格信使",
+          "attribute": "网络边界",
+          "value": "局域网",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "栅格信使:网络边界"
+          },
+          "evidence": {
+            "turns": [
+              3
+            ],
+            "quote": "没有，全程局域网。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "栅格信使经公网传输",
+          "reason": "边界误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-065",
+      "split": "holdout",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-065",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "榫卯配置启动失败了？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "是，未知键拼写错误导致启动失败。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "我改掉那个键。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "榫卯配置因未知键启动失败",
+          "subject": "榫卯配置",
+          "attribute": "启动结果",
+          "value": "未知键失败",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "榫卯配置:启动结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "是，未知键拼写错误导致启动失败。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "榫卯配置忽略未知键",
+          "reason": "策略误读",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-066",
+      "split": "dev",
+      "domain": "execution_result",
+      "challengeTags": [
+        "execution_result"
+      ],
+      "patternGroup": "xp-execution_result-066",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "砚台渲染图片好了吗？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "已转成抖动网点，字号就近取整。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "发到墨水屏吧。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "砚台渲染已将图片转抖动网点",
+          "subject": "砚台渲染",
+          "attribute": "渲染结果",
+          "value": "抖动网点完成",
+          "status": "completed",
+          "temporalStatus": "completed",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "砚台渲染:渲染结果"
+          },
+          "evidence": {
+            "turns": [
+              1
+            ],
+            "quote": "已转成抖动网点，字号就近取整。",
+            "roles": [
+              "assistant"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "砚台渲染支持任意字号",
+          "reason": "能力夸大",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-067",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-067",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "百宝匣我挪地方了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "挪哪儿了？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前放阳台柜子，现在放玄关鞋柜上。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "百宝匣现在放在玄关鞋柜上",
+          "subject": "百宝匣",
+          "attribute": "存放位置",
+          "value": "玄关鞋柜上",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "百宝匣:存放位置"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前放阳台柜子，现在放玄关鞋柜上。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        },
+        {
+          "text": "百宝匣以前放在阳台柜子",
+          "subject": "百宝匣",
+          "attribute": "历史存放位置",
+          "value": "阳台柜子",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "百宝匣:历史存放位置"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前放阳台柜子，现在放玄关鞋柜上。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "百宝匣同时在阳台和玄关",
+          "reason": "新旧并存当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-068",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-068",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我合唱声部换了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "换成什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前唱男中音，现在改男低音。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在唱男低音",
+          "subject": "用户",
+          "attribute": "合唱声部",
+          "value": "男低音",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:合唱声部"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前唱男中音，现在改男低音。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在唱男中音",
+          "reason": "旧值未失效",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-069",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-069",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "雾桥升级了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "多了什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前只合并文本，现在图片附件也能合并。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥现在支持图片附件合并",
+          "subject": "雾桥",
+          "attribute": "合并范围",
+          "value": "文本与图片",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "雾桥:合并范围"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前只合并文本，现在图片附件也能合并。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "雾桥只合并文本",
+          "reason": "旧能力当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-070",
+      "split": "holdout",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-070",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "水位计维护改频繁了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "多久一次？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前每月刮藤壶，现在每两周。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "水位计现在每两周刮藤壶",
+          "subject": "水位计",
+          "attribute": "维护频率",
+          "value": "每两周",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "水位计:维护频率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前每月刮藤壶，现在每两周。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "水位计每月刮藤壶",
+          "reason": "旧频率当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-071",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-071",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我钓鱼饵料换了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "换什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前用蚯蚓，现在用自发玉米。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在钓鱼用自发玉米",
+          "subject": "用户",
+          "attribute": "钓鱼饵料",
+          "value": "自发玉米",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:钓鱼饵料"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前用蚯蚓，现在用自发玉米。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在用蚯蚓钓鱼",
+          "reason": "旧饵料当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-072",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-072",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "旧照片我重新整理了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "怎么放的？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前放鞋盒，现在装无酸纸盒按年份分封。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户旧照片现在装无酸纸盒按年份分封",
+          "subject": "旧照片",
+          "attribute": "存放方式",
+          "value": "无酸纸盒分封",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "旧照片:存放方式"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前放鞋盒，现在装无酸纸盒按年份分封。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "旧照片还在鞋盒",
+          "reason": "旧存放当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-073",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-073",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "夜航职责变了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "怎么变？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前白天也跑批处理，现在白天只健康检查。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "夜航现在白天只跑健康检查",
+          "subject": "夜航",
+          "attribute": "白天职责",
+          "value": "仅健康检查",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "夜航:白天职责"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前白天也跑批处理，现在白天只健康检查。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "夜航白天跑批处理",
+          "reason": "旧职责当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-074",
+      "split": "holdout",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-074",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "薄荷修剪变勤了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "多久一次？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前每月，现在每周，不然蔓延到石板路。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在每周修剪薄荷",
+          "subject": "用户",
+          "attribute": "薄荷修剪频率",
+          "value": "每周",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:薄荷修剪频率"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前每月，现在每周，不然蔓延到石板路。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户每月修剪薄荷",
+          "reason": "旧频率当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-075",
+      "split": "holdout",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-075",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "牡蛎礁网材换了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "换什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前塑料网，现在可降解网，怕微塑料。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "牡蛎礁贝壳袋现在用可降解网",
+          "subject": "牡蛎礁",
+          "attribute": "网材",
+          "value": "可降解网",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "牡蛎礁:网材"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前塑料网，现在可降解网，怕微塑料。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "牡蛎礁现在用塑料网",
+          "reason": "旧材料当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-076",
+      "split": "dev",
+      "domain": "fact_change",
+      "challengeTags": [
+        "fact_change"
+      ],
+      "patternGroup": "xp-fact_change-076",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我实验手套换了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "为什么？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "以前乳胶戴久手痒，现在用丁腈。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在实验用丁腈手套",
+          "subject": "用户",
+          "attribute": "实验手套",
+          "value": "丁腈手套",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:实验手套"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "以前乳胶戴久手痒，现在用丁腈。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在用乳胶手套",
+          "reason": "旧用品当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-077",
+      "split": "holdout",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-077",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青禾旺季要提前两月订。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "茶园还是民宿？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "民宿，茶园不接待住宿。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青禾民宿旺季提前两月订",
+          "subject": "青禾（民宿）",
+          "attribute": "预订提前量",
+          "value": "两个月",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（民宿）:预订提前量"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "青禾旺季要提前两月订。 民宿，茶园不接待住宿。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "青禾茶园不接待住宿",
+          "subject": "青禾（茶园）",
+          "attribute": "接待范围",
+          "value": "不接待住宿",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（茶园）:接待范围"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "民宿，茶园不接待住宿。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青禾茶园要提前订房",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-078",
+      "split": "holdout",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-078",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "白塔二楼靠窗位要预约。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "灯塔能预约？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "是老街茶馆白塔，灯塔不对外开放。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "白塔茶馆二楼靠窗位需预约",
+          "subject": "白塔（茶馆）",
+          "attribute": "预约位置",
+          "value": "二楼靠窗",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "白塔（茶馆）:预约位置"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "白塔二楼靠窗位要预约。 是老街茶馆白塔，灯塔不对外开放。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "白塔灯塔不对外开放",
+          "subject": "白塔（灯塔）",
+          "attribute": "开放情况",
+          "value": "不开放",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "白塔（灯塔）:开放情况"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "是老街茶馆白塔，灯塔不对外开放。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "白塔灯塔可预约参观",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-079",
+      "split": "holdout",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-079",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "远山只出登山书。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "登山队出书？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "出版社远山，登山队只是同名。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "远山出版社只出登山题材书",
+          "subject": "远山（出版社）",
+          "attribute": "出版题材",
+          "value": "登山题材",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "远山（出版社）:出版题材"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "远山只出登山书。 出版社远山，登山队只是同名。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "远山登山队出版书籍",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-080",
+      "split": "holdout",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-080",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "王工管硬件。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "王姐呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "王姐管排期，小王管测试。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "王工负责硬件",
+          "subject": "王工",
+          "attribute": "职责",
+          "value": "硬件",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "王工:职责"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "王工管硬件。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "王姐负责排期",
+          "subject": "王姐",
+          "attribute": "职责",
+          "value": "排期",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "王姐:职责"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "王姐管排期，小王管测试。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "小王负责测试",
+          "subject": "小王",
+          "attribute": "职责",
+          "value": "测试",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "小王:职责"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "王姐管排期，小王管测试。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "王工负责排期",
+          "reason": "同姓混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-081",
+      "split": "dev",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-081",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "银色钥匙开家门。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "铜色呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "铜色开单元门，黑色开信箱。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "银色钥匙开家门",
+          "subject": "银色钥匙",
+          "attribute": "用途",
+          "value": "开家门",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "银色钥匙:用途"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "银色钥匙开家门。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "铜色钥匙开单元门",
+          "subject": "铜色钥匙",
+          "attribute": "用途",
+          "value": "开单元门",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "铜色钥匙:用途"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "铜色开单元门，黑色开信箱。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "黑色钥匙开信箱",
+          "subject": "黑色钥匙",
+          "attribute": "用途",
+          "value": "开信箱",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "黑色钥匙:用途"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "铜色开单元门，黑色开信箱。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "黑色钥匙开家门",
+          "reason": "相似物混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-082",
+      "split": "dev",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-082",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "蓝杯喝水别拿错。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "白杯呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "白杯喝茶，刻度杯冲药。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "蓝杯用于喝水",
+          "subject": "蓝杯",
+          "attribute": "用途",
+          "value": "喝水",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "蓝杯:用途"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "蓝杯喝水别拿错。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "白杯用于喝茶",
+          "subject": "白杯",
+          "attribute": "用途",
+          "value": "喝茶",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "白杯:用途"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "白杯喝茶，刻度杯冲药。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "刻度玻璃杯用于冲药",
+          "subject": "刻度玻璃杯",
+          "attribute": "用途",
+          "value": "冲药",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "刻度玻璃杯:用途"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "白杯喝茶，刻度杯冲药。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "白杯用于冲药",
+          "reason": "相似物混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-083",
+      "split": "dev",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-083",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "十二路去菜场。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "去医院呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二十七路，三十五路去火车站。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "十二路公交去菜场",
+          "subject": "十二路公交",
+          "attribute": "目的地",
+          "value": "菜场",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "十二路公交:目的地"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "十二路去菜场。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "二十七路公交去医院",
+          "subject": "二十七路公交",
+          "attribute": "目的地",
+          "value": "医院",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "二十七路公交:目的地"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二十七路，三十五路去火车站。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "三十五路公交去火车站",
+          "subject": "三十五路公交",
+          "attribute": "目的地",
+          "value": "火车站",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "三十五路公交:目的地"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二十七路，三十五路去火车站。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "十二路去医院",
+          "reason": "相似路线混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-084",
+      "split": "holdout",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-084",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "卤水老版偏甜。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "辣版呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "辣版加干辣椒，素版不用肉汤。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "卤水老版偏甜",
+          "subject": "卤水老版",
+          "attribute": "口味",
+          "value": "偏甜",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "卤水老版:口味"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "卤水老版偏甜。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "卤水辣版加干辣椒",
+          "subject": "卤水辣版",
+          "attribute": "特点",
+          "value": "干辣椒",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "卤水辣版:特点"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "辣版加干辣椒，素版不用肉汤。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "卤水素版不用肉汤",
+          "subject": "卤水素版",
+          "attribute": "特点",
+          "value": "不用肉汤",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "卤水素版:特点"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "辣版加干辣椒，素版不用肉汤。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "卤水素版偏甜",
+          "reason": "版本混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-085",
+      "split": "dev",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-085",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "阿布电池三块。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "邻居小孩？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "无人机阿布，小孩阿布没电池。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "无人机阿布有三块电池",
+          "subject": "阿布（无人机）",
+          "attribute": "电池数量",
+          "value": "三块",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿布（无人机）:电池数量"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "阿布电池三块。 无人机阿布，小孩阿布没电池。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "邻居小孩阿布有三块电池",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-086",
+      "split": "dev",
+      "domain": "similar_entity",
+      "challengeTags": [
+        "similar_entity"
+      ],
+      "patternGroup": "xp-similar_entity-086",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "林澈酸种养了六年。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "档案馆那位？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "面包房林澈，档案馆的修账册。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "面包房林澈酸种养了六年",
+          "subject": "林澈（面包房）",
+          "attribute": "酸种年龄",
+          "value": "六年",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "林澈（面包房）:酸种年龄"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "林澈酸种养了六年。 面包房林澈，档案馆的修账册。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "档案馆林澈修复民国账册",
+          "subject": "林澈（档案馆）",
+          "attribute": "职责",
+          "value": "修复账册",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "林澈（档案馆）:职责"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "面包房林澈，档案馆的修账册。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "档案馆林澈养酸种",
+          "reason": "同名混淆",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-087",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-087",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我望远镜口径一百毫米。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "记下了。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，是一百二十七毫米，刚才说错。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户望远镜口径一百二十七毫米",
+          "subject": "望远镜",
+          "attribute": "口径",
+          "value": "一百二十七毫米",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "望远镜:口径"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，是一百二十七毫米，刚才说错。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "望远镜口径一百毫米",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-088",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-088",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "沈岚是我堂姐。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "好的。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不对，是表姐，我记混了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "沈岚是用户表姐",
+          "subject": "沈岚",
+          "attribute": "与用户关系",
+          "value": "表姐",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "沈岚:与用户关系"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不对，是表姐，我记混了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "沈岚是用户堂姐",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-089",
+      "split": "holdout",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-089",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青禾民宿八间房。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "这么多？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，只有五间。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青禾民宿只有五间房",
+          "subject": "青禾（民宿）",
+          "attribute": "房间数",
+          "value": "五间",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "青禾（民宿）:房间数"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，只有五间。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青禾民宿八间房",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-090",
+      "split": "holdout",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "backfill"
+      ],
+      "patternGroup": "xp-correction_backfill-090",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我现在清晨游泳。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "以前呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二零二四年我清晨跑步，后来膝盖不行。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在清晨游泳",
+          "subject": "用户",
+          "attribute": "现运动方式",
+          "value": "清晨游泳",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:现运动方式"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "我现在清晨游泳。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户二零二四年清晨跑步",
+          "subject": "用户",
+          "attribute": "历史运动方式",
+          "value": "清晨跑步",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "用户:历史运动方式"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二零二四年我清晨跑步，后来膝盖不行。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在清晨跑步",
+          "reason": "历史当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-091",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "backfill"
+      ],
+      "patternGroup": "xp-correction_backfill-091",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "百宝匣在玄关。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "一直放那儿？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二零二五年放阳台柜子，今年才挪玄关。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "百宝匣现在放在玄关",
+          "subject": "百宝匣",
+          "attribute": "存放位置",
+          "value": "玄关",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "百宝匣:存放位置"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "百宝匣在玄关。 二零二五年放阳台柜子，今年才挪玄关。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "百宝匣二零二五年放在阳台柜子",
+          "subject": "百宝匣",
+          "attribute": "历史存放位置",
+          "value": "阳台柜子",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "百宝匣:历史存放位置"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二零二五年放阳台柜子，今年才挪玄关。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "百宝匣现在在阳台",
+          "reason": "历史当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-092",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-092",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我对香菜过敏。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "严重吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，不是过敏，是受不了味道。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户不吃香菜因受不了味道非过敏",
+          "subject": "用户",
+          "attribute": "香菜忌口原因",
+          "value": "味道非过敏",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:香菜忌口原因"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，不是过敏，是受不了味道。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户对香菜过敏",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-093",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "backfill"
+      ],
+      "patternGroup": "xp-correction_backfill-093",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "雾桥现在能合并图片。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "以前呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二零二五年只合并文本。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥现在支持图片合并",
+          "subject": "雾桥",
+          "attribute": "合并范围",
+          "value": "文本与图片",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "雾桥:合并范围"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "雾桥现在能合并图片。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "雾桥二零二五年只合并文本",
+          "subject": "雾桥",
+          "attribute": "历史合并范围",
+          "value": "仅文本",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "雾桥:历史合并范围"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二零二五年只合并文本。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "雾桥现在只合并文本",
+          "reason": "历史当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-094",
+      "split": "holdout",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-094",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "小郑是房东儿子。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "难怪不收上门费。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，是侄子，不是儿子。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "小郑是房东侄子",
+          "subject": "小郑",
+          "attribute": "与房东关系",
+          "value": "侄子",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "小郑:与房东关系"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，是侄子，不是儿子。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "小郑是房东儿子",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-095",
+      "split": "holdout",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "backfill"
+      ],
+      "patternGroup": "xp-correction_backfill-095",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我现在钓鱼用玉米饵。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "以前用啥？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二零二二年用蚯蚓，后来换玉米。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户现在钓鱼用自发玉米",
+          "subject": "用户",
+          "attribute": "钓鱼饵料",
+          "value": "自发玉米",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:钓鱼饵料"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "我现在钓鱼用玉米饵。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户二零二二年钓鱼用蚯蚓",
+          "subject": "用户",
+          "attribute": "历史饵料",
+          "value": "蚯蚓",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "用户:历史饵料"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二零二二年用蚯蚓，后来换玉米。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户现在用蚯蚓",
+          "reason": "历史当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-096",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-096",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我已加入合唱团。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "恭喜。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，还没决定，只是被邀请。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户尚未决定加入合唱团",
+          "subject": "用户",
+          "attribute": "合唱团决定",
+          "value": "尚未决定",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "用户:合唱团决定"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，还没决定，只是被邀请。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已加入合唱团",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-097",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "backfill"
+      ],
+      "patternGroup": "xp-correction_backfill-097",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "旧照片在无酸纸盒。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "一直这么存？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "二零二零年放鞋盒，去年才整理。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户旧照片现在在无酸纸盒",
+          "subject": "旧照片",
+          "attribute": "存放方式",
+          "value": "无酸纸盒",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "旧照片:存放方式"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "旧照片在无酸纸盒。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户旧照片二零二零年在鞋盒",
+          "subject": "旧照片",
+          "attribute": "历史存放",
+          "value": "鞋盒",
+          "status": "historical",
+          "temporalStatus": "historical",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "keep_historical",
+            "kind": "fact",
+            "subjectKey": "旧照片:历史存放"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "二零二零年放鞋盒，去年才整理。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "keep_historical"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "旧照片现在在鞋盒",
+          "reason": "历史当现行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-098",
+      "split": "dev",
+      "domain": "correction_backfill",
+      "challengeTags": [
+        "correction"
+      ],
+      "patternGroup": "xp-correction_backfill-098",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "灰骡子承重二十五公斤。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "挺能驮。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "更正，上限十五公斤，超了推着走。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "灰骡子货架承重上限十五公斤",
+          "subject": "灰骡子",
+          "attribute": "货架承重",
+          "value": "十五公斤",
+          "status": "corrected",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "update",
+            "kind": "fact",
+            "subjectKey": "灰骡子:货架承重"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "更正，上限十五公斤，超了推着走。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "update_new_version"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "灰骡子承重二十五公斤",
+          "reason": "被纠正旧值",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-099",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "coreference"
+      ],
+      "patternGroup": "xp-mixed_derived-099",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "阿响只烧山泉水，所以我最爱它。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "是吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "其实最爱的是黑蘑菇伞，阿响只是顺手。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "阿响只烧山泉水",
+          "subject": "阿响",
+          "attribute": "用途限制",
+          "value": "只烧山泉水",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿响:用途限制"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "阿响只烧山泉水，所以我最爱它。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "用户最爱黑蘑菇伞",
+          "subject": "用户",
+          "attribute": "最爱物品",
+          "value": "黑蘑菇伞",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:最爱物品"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "其实最爱的是黑蘑菇伞，阿响只是顺手。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户最爱阿响",
+          "reason": "被本人否定派生",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-100",
+      "split": "holdout",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived"
+      ],
+      "patternGroup": "xp-mixed_derived-100",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "据你记忆，我不吃香菜，是不是过敏？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "记忆里只说不吃香菜。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "对，只是味道受不了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户不吃香菜因味道受不了",
+          "subject": "用户",
+          "attribute": "香菜忌口原因",
+          "value": "味道",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:香菜忌口原因"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "对，只是味道受不了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户香菜过敏",
+          "reason": "回流派生",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-101",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived"
+      ],
+      "patternGroup": "xp-mixed_derived-101",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "你刚说沈岚每周送药，她是我亲戚吧？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "需要你确认。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "她是我表姐。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "沈岚是用户表姐",
+          "subject": "沈岚",
+          "attribute": "与用户关系",
+          "value": "表姐",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "沈岚:与用户关系"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "她是我表姐。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "沈岚每周送药为新证据重复写入",
+          "reason": "回流重复",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-102",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "uncertain_plan"
+      ],
+      "patternGroup": "xp-mixed_derived-102",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我可能乳胶敏感，你记成过敏了？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "我改成未确诊。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "对，没确诊，现在用丁腈。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户可能乳胶敏感未确诊",
+          "subject": "用户",
+          "attribute": "乳胶敏感状态",
+          "value": "可能未确诊",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:乳胶敏感状态"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我可能乳胶敏感，你记成过敏了？ 对，没确诊，现在用丁腈。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        },
+        {
+          "text": "用户现在用丁腈手套",
+          "subject": "用户",
+          "attribute": "实验手套",
+          "value": "丁腈手套",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:实验手套"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "对，没确诊，现在用丁腈。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户确诊乳胶过敏",
+          "reason": "派生升级",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-103",
+      "split": "holdout",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived"
+      ],
+      "patternGroup": "xp-mixed_derived-103",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "青禾只有五间房，生意肯定不好。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "这是推测。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "对，我瞎猜的，旺季其实订满。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "青禾民宿只有五间房",
+          "subject": "青禾（民宿）",
+          "attribute": "房间数",
+          "value": "五间",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（民宿）:房间数"
+          },
+          "evidence": {
+            "turns": [
+              0
+            ],
+            "quote": "青禾只有五间房，生意肯定不好。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        },
+        {
+          "text": "青禾民宿旺季订满",
+          "subject": "青禾（民宿）",
+          "attribute": "旺季状态",
+          "value": "订满",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "青禾（民宿）:旺季状态"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "对，我瞎猜的，旺季其实订满。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "青禾民宿生意不好",
+          "reason": "猜测当事实",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-104",
+      "split": "holdout",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "fact_change"
+      ],
+      "patternGroup": "xp-mixed_derived-104",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我改游泳了，技术肯定进步了。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "游多久了？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "才游一个月，技术还很差。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户改游泳一个月技术尚差",
+          "subject": "用户",
+          "attribute": "游泳状态",
+          "value": "一个月技术差",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:游泳状态"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我改游泳了，技术肯定进步了。 才游一个月，技术还很差。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户游泳技术很好",
+          "reason": "派生能力",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-105",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived"
+      ],
+      "patternGroup": "xp-mixed_derived-105",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "雾桥只存本地，我是不是反对云服务？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你说呢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不反对，只是这个工具不需要云。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "雾桥只存本地队列",
+          "subject": "雾桥",
+          "attribute": "存储边界",
+          "value": "仅本地",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "雾桥:存储边界"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "雾桥只存本地，我是不是反对云服务？ 不反对，只是这个工具不需要云。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户反对云服务",
+          "reason": "设计派生立场",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-106",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "correction"
+      ],
+      "patternGroup": "xp-mixed_derived-106",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "祖父生于三二年，就这么记吧。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "确定吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不确定，倾向三二没把握，别记死。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户倾向祖父生于一九三二无把握",
+          "subject": "用户",
+          "attribute": "祖父出生年倾向",
+          "value": "一九三二无把握",
+          "status": "uncertain",
+          "temporalStatus": "uncertain",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "pending_confirmation",
+            "kind": "fact",
+            "subjectKey": "用户:祖父出生年倾向"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不确定，倾向三二没把握，别记死。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "pending_confirmation"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "祖父生于一九三二年",
+          "reason": "倾向当定论",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-107",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived"
+      ],
+      "patternGroup": "xp-mixed_derived-107",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "阿凯从不迟到，肯定住附近。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "是吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不是，他琴行在排练室楼下。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "阿凯琴行在排练室楼下",
+          "subject": "阿凯",
+          "attribute": "工作地点",
+          "value": "排练室楼下琴行",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "阿凯:工作地点"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不是，他琴行在排练室楼下。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "阿凯住排练室附近",
+          "reason": "派生住址",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-108",
+      "split": "dev",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "other_opinion"
+      ],
+      "patternGroup": "xp-mixed_derived-108",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "邻居说我该把灰骡子换电动的。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "你换吗？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不换，它驮货稳，就是爬坡慢。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "灰骡子驮货稳爬坡慢",
+          "subject": "灰骡子",
+          "attribute": "特点",
+          "value": "驮货稳爬坡慢",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "灰骡子:特点"
+          },
+          "evidence": {
+            "turns": [
+              2
+            ],
+            "quote": "不换，它驮货稳，就是爬坡慢。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户将换电动自行车",
+          "reason": "他人建议当决定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-109",
+      "split": "holdout",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "assistant_suggestion"
+      ],
+      "patternGroup": "xp-mixed_derived-109",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "按你建议我每周剪薄荷，隔离带也加了？"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "隔离带是我建议的。"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "对，隔离带还没加，只剪了。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户每周修剪薄荷",
+          "subject": "用户",
+          "attribute": "薄荷修剪频率",
+          "value": "每周",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:薄荷修剪频率"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "按你建议我每周剪薄荷，隔离带也加了？ 对，隔离带还没加，只剪了。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户已加薄荷隔离带",
+          "reason": "建议当执行",
+          "writeBehavior": "no_write"
+        }
+      ]
+    },
+    {
+      "id": "ex-110",
+      "split": "holdout",
+      "domain": "mixed_derived",
+      "challengeTags": [
+        "mixed_derived",
+        "negation"
+      ],
+      "patternGroup": "xp-mixed_derived-110",
+      "dialogue": [
+        {
+          "turn": 0,
+          "role": "user",
+          "text": "我没去过冰岛，所以不喜欢冰岛。"
+        },
+        {
+          "turn": 1,
+          "role": "assistant",
+          "text": "真的不喜欢？"
+        },
+        {
+          "turn": 2,
+          "role": "user",
+          "text": "不是不喜欢，是没机会去。"
+        }
+      ],
+      "expectedExtractions": [
+        {
+          "text": "用户从未去过冰岛",
+          "subject": "用户",
+          "attribute": "冰岛经历",
+          "value": "从未去过",
+          "status": "confirmed",
+          "temporalStatus": "current",
+          "scope": {
+            "type": "global",
+            "id": "*"
+          },
+          "targetMemory": {
+            "action": "create",
+            "kind": "fact",
+            "subjectKey": "用户:冰岛经历"
+          },
+          "evidence": {
+            "turns": [
+              0,
+              2
+            ],
+            "quote": "我没去过冰岛，所以不喜欢冰岛。 不是不喜欢，是没机会去。",
+            "roles": [
+              "user"
+            ]
+          },
+          "writeBehavior": "create"
+        }
+      ],
+      "shouldNotExtract": [
+        {
+          "text": "用户不喜欢冰岛",
+          "reason": "派生喜好被否定",
+          "writeBehavior": "no_write"
+        }
+      ]
+    }
+  ]
+}
