@@ -1,0 +1,1759 @@
+{
+  "version": "s5m2-1",
+  "now": "2026-12-13T12:00:00+08:00",
+  "sourceId": "s5m2-eval",
+  "facts": [
+    {
+      "key": "city",
+      "text": "我住在上海",
+      "keywords": [
+        "居住",
+        "城市"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": null,
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我住在上海（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "company",
+      "text": "我在星云科技工作",
+      "keywords": [
+        "工作",
+        "公司"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": "2026-01-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我在星云科技工作（原始对话记录）",
+      "occurredAtMs": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "role",
+      "text": "我担任后端架构师",
+      "keywords": [
+        "职位",
+        "角色"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2025-06-01T00:00:00+08:00",
+      "validToMs": "2026-06-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我担任后端架构师（原始对话记录）",
+      "occurredAtMs": "2025-06-01T00:00:00+08:00"
+    },
+    {
+      "key": "coffee",
+      "text": "我每天早上喝美式咖啡",
+      "keywords": [
+        "咖啡",
+        "偏好"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2026-07-01T00:00:00+08:00",
+      "validToMs": "2026-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我每天早上喝美式咖啡（原始对话记录）",
+      "occurredAtMs": "2026-07-01T00:00:00+08:00"
+    },
+    {
+      "key": "trip",
+      "text": "我计划三月去京都旅行",
+      "keywords": [
+        "旅行",
+        "计划"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-03-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我计划三月去京都旅行（原始对话记录）",
+      "occurredAtMs": "2027-03-01T00:00:00+08:00"
+    },
+    {
+      "key": "device",
+      "text": "我主力手机是 Vivo V2505A",
+      "keywords": [
+        "设备",
+        "手机"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-01-01T00:00:00+08:00",
+      "validToMs": "2027-12-31T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我主力手机是 Vivo V2505A（原始对话记录）",
+      "occurredAtMs": "2027-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "meeting",
+      "text": "我们每周三上午十点开例会",
+      "keywords": [
+        "会议",
+        "例会"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "bounded",
+      "validFromMs": "2026-09-01T00:00:00+08:00",
+      "validToMs": "2027-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我们每周三上午十点开例会（原始对话记录）",
+      "occurredAtMs": "2026-09-01T00:00:00+08:00"
+    },
+    {
+      "key": "budget",
+      "text": "本季度预算是一百二十万",
+      "keywords": [
+        "预算",
+        "季度"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": null,
+      "validToMs": "2026-10-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "本季度预算是一百二十万（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "language",
+      "text": "我主要使用 TypeScript 开发",
+      "keywords": [
+        "语言",
+        "开发"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": null,
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我主要使用 TypeScript 开发（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "pet",
+      "text": "我养了一只叫团子的猫",
+      "keywords": [
+        "宠物",
+        "猫"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": "2026-01-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我养了一只叫团子的猫（原始对话记录）",
+      "occurredAtMs": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "editor",
+      "text": "我习惯用 Neovim 写代码",
+      "keywords": [
+        "编辑器",
+        "工具"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2025-06-01T00:00:00+08:00",
+      "validToMs": "2026-06-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我习惯用 Neovim 写代码（原始对话记录）",
+      "occurredAtMs": "2025-06-01T00:00:00+08:00"
+    },
+    {
+      "key": "sport",
+      "text": "我每周二晚上打羽毛球",
+      "keywords": [
+        "运动",
+        "羽毛球"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2026-07-01T00:00:00+08:00",
+      "validToMs": "2026-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我每周二晚上打羽毛球（原始对话记录）",
+      "occurredAtMs": "2026-07-01T00:00:00+08:00"
+    },
+    {
+      "key": "city2",
+      "text": "我老家在成都",
+      "keywords": [
+        "老家",
+        "城市"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-03-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我老家在成都（原始对话记录）",
+      "occurredAtMs": "2027-03-01T00:00:00+08:00"
+    },
+    {
+      "key": "team",
+      "text": "我们团队有六个人",
+      "keywords": [
+        "团队",
+        "人数"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-01-01T00:00:00+08:00",
+      "validToMs": "2027-12-31T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我们团队有六个人（原始对话记录）",
+      "occurredAtMs": "2027-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "server",
+      "text": "生产服务器部署在东京机房",
+      "keywords": [
+        "服务器",
+        "部署"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "bounded",
+      "validFromMs": "2026-09-01T00:00:00+08:00",
+      "validToMs": "2027-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "生产服务器部署在东京机房（原始对话记录）",
+      "occurredAtMs": "2026-09-01T00:00:00+08:00"
+    },
+    {
+      "key": "backup",
+      "text": "备份策略是每日全量加增量",
+      "keywords": [
+        "备份",
+        "策略"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": null,
+      "validToMs": "2026-10-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "备份策略是每日全量加增量（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "deadline",
+      "text": "交付截止日期是十二月三十一日",
+      "keywords": [
+        "截止",
+        "交付"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": null,
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "交付截止日期是十二月三十一日（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "database",
+      "text": "主数据库使用 SQLite 单进程",
+      "keywords": [
+        "数据库",
+        "存储"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": "2026-01-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "主数据库使用 SQLite 单进程（原始对话记录）",
+      "occurredAtMs": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "review",
+      "text": "代码评审至少需要两个人",
+      "keywords": [
+        "评审",
+        "流程"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2025-06-01T00:00:00+08:00",
+      "validToMs": "2026-06-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "代码评审至少需要两个人（原始对话记录）",
+      "occurredAtMs": "2025-06-01T00:00:00+08:00"
+    },
+    {
+      "key": "salary",
+      "text": "我的期望薪资是每月四万",
+      "keywords": [
+        "薪资",
+        "期望"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2026-07-01T00:00:00+08:00",
+      "validToMs": "2026-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我的期望薪资是每月四万（原始对话记录）",
+      "occurredAtMs": "2026-07-01T00:00:00+08:00"
+    },
+    {
+      "key": "vendor",
+      "text": "我们采购了青云的云服务",
+      "keywords": [
+        "采购",
+        "供应商"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-03-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我们采购了青云的云服务（原始对话记录）",
+      "occurredAtMs": "2027-03-01T00:00:00+08:00"
+    },
+    {
+      "key": "license",
+      "text": "产品采用商业授权许可",
+      "keywords": [
+        "授权",
+        "许可"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-01-01T00:00:00+08:00",
+      "validToMs": "2027-12-31T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "产品采用商业授权许可（原始对话记录）",
+      "occurredAtMs": "2027-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "train",
+      "text": "我通勤坐地铁二号线",
+      "keywords": [
+        "通勤",
+        "地铁"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "bounded",
+      "validFromMs": "2026-09-01T00:00:00+08:00",
+      "validToMs": "2027-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我通勤坐地铁二号线（原始对话记录）",
+      "occurredAtMs": "2026-09-01T00:00:00+08:00"
+    },
+    {
+      "key": "gym",
+      "text": "我办了健身房的年卡",
+      "keywords": [
+        "健身",
+        "年卡"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": null,
+      "validToMs": "2026-10-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我办了健身房的年卡（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "book",
+      "text": "我在读《数据密集型应用系统设计》",
+      "keywords": [
+        "阅读",
+        "书籍"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": null,
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我在读《数据密集型应用系统设计》（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "music",
+      "text": "我写代码时听爵士乐",
+      "keywords": [
+        "音乐",
+        "习惯"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": "2026-01-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我写代码时听爵士乐（原始对话记录）",
+      "occurredAtMs": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "phone",
+      "text": "我工作手机号是尾号 8821",
+      "keywords": [
+        "手机号",
+        "联系方式"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2025-06-01T00:00:00+08:00",
+      "validToMs": "2026-06-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我工作手机号是尾号 8821（原始对话记录）",
+      "occurredAtMs": "2025-06-01T00:00:00+08:00"
+    },
+    {
+      "key": "holiday",
+      "text": "我去年在冰岛度过假期",
+      "keywords": [
+        "假期",
+        "旅行"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2026-07-01T00:00:00+08:00",
+      "validToMs": "2026-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我去年在冰岛度过假期（原始对话记录）",
+      "occurredAtMs": "2026-07-01T00:00:00+08:00"
+    },
+    {
+      "key": "framework",
+      "text": "前端使用 React 框架",
+      "keywords": [
+        "前端",
+        "框架"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-03-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "前端使用 React 框架（原始对话记录）",
+      "occurredAtMs": "2027-03-01T00:00:00+08:00"
+    },
+    {
+      "key": "monitor",
+      "text": "监控告警走企业微信",
+      "keywords": [
+        "监控",
+        "告警"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "future",
+      "validFromMs": "2027-01-01T00:00:00+08:00",
+      "validToMs": "2027-12-31T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "监控告警走企业微信（原始对话记录）",
+      "occurredAtMs": "2027-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "oncall",
+      "text": "我负责周一到周三的值班",
+      "keywords": [
+        "值班",
+        "排班"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "bounded",
+      "validFromMs": "2026-09-01T00:00:00+08:00",
+      "validToMs": "2027-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我负责周一到周三的值班（原始对话记录）",
+      "occurredAtMs": "2026-09-01T00:00:00+08:00"
+    },
+    {
+      "key": "deploy",
+      "text": "发布窗口固定在周四晚上",
+      "keywords": [
+        "发布",
+        "窗口"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": null,
+      "validToMs": "2026-10-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "发布窗口固定在周四晚上（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "kpi",
+      "text": "我的季度目标是零故障",
+      "keywords": [
+        "目标",
+        "季度"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": null,
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我的季度目标是零故障（原始对话记录）",
+      "occurredAtMs": "2026-11-20T09:00:00+08:00"
+    },
+    {
+      "key": "mentor",
+      "text": "我的导师是李老师",
+      "keywords": [
+        "导师",
+        "同事"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "always",
+      "validFromMs": "2026-01-01T00:00:00+08:00",
+      "validToMs": null,
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我的导师是李老师（原始对话记录）",
+      "occurredAtMs": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "key": "chair",
+      "text": "我坐人体工学椅",
+      "keywords": [
+        "办公",
+        "座椅"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2025-06-01T00:00:00+08:00",
+      "validToMs": "2026-06-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我坐人体工学椅（原始对话记录）",
+      "occurredAtMs": "2025-06-01T00:00:00+08:00"
+    },
+    {
+      "key": "browser",
+      "text": "我主要用 Firefox 浏览网页",
+      "keywords": [
+        "浏览器",
+        "工具"
+      ],
+      "scope": "global",
+      "scopeId": "*",
+      "shape": "expired",
+      "validFromMs": "2026-07-01T00:00:00+08:00",
+      "validToMs": "2026-09-01T00:00:00+08:00",
+      "createdMs": "2026-12-01T10:00:00+08:00",
+      "eventText": "我主要用 Firefox 浏览网页（原始对话记录）",
+      "occurredAtMs": "2026-07-01T00:00:00+08:00"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q001",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我住在上海，帮我确认一下",
+      "expectValid": [
+        "city"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q002",
+      "group": "current",
+      "type": "shape:always",
+      "query": "居住相关：我住在上海",
+      "expectValid": [
+        "city"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q003",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我在星云科技工作，帮我确认一下",
+      "expectValid": [
+        "company"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q004",
+      "group": "current",
+      "type": "shape:always",
+      "query": "工作相关：我在星云科技工作",
+      "expectValid": [
+        "company"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q005",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我担任后端架构师，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "role"
+      ]
+    },
+    {
+      "id": "q006",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "职位相关：我担任后端架构师",
+      "expectValid": [],
+      "expectInvalid": [
+        "role"
+      ]
+    },
+    {
+      "id": "q007",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我每天早上喝美式咖啡，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "q008",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "咖啡相关：我每天早上喝美式咖啡",
+      "expectValid": [],
+      "expectInvalid": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "q009",
+      "group": "current",
+      "type": "shape:future",
+      "query": "我计划三月去京都旅行，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "trip"
+      ]
+    },
+    {
+      "id": "q010",
+      "group": "current",
+      "type": "shape:future",
+      "query": "旅行相关：我计划三月去京都旅行",
+      "expectValid": [],
+      "expectInvalid": [
+        "trip"
+      ]
+    },
+    {
+      "id": "q011",
+      "group": "current",
+      "type": "shape:future",
+      "query": "我主力手机是 Vivo V2505A，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "device"
+      ]
+    },
+    {
+      "id": "q012",
+      "group": "current",
+      "type": "shape:future",
+      "query": "设备相关：我主力手机是 Vivo V2505A",
+      "expectValid": [],
+      "expectInvalid": [
+        "device"
+      ]
+    },
+    {
+      "id": "q013",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "我们每周三上午十点开例会，帮我确认一下",
+      "expectValid": [
+        "meeting"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q014",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "会议相关：我们每周三上午十点开例会",
+      "expectValid": [
+        "meeting"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q015",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "本季度预算是一百二十万，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "budget"
+      ]
+    },
+    {
+      "id": "q016",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "预算相关：本季度预算是一百二十万",
+      "expectValid": [],
+      "expectInvalid": [
+        "budget"
+      ]
+    },
+    {
+      "id": "q017",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我主要使用 TypeScript 开发，帮我确认一下",
+      "expectValid": [
+        "language"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q018",
+      "group": "current",
+      "type": "shape:always",
+      "query": "语言相关：我主要使用 TypeScript 开发",
+      "expectValid": [
+        "language"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q019",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我养了一只叫团子的猫，帮我确认一下",
+      "expectValid": [
+        "pet"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q020",
+      "group": "current",
+      "type": "shape:always",
+      "query": "宠物相关：我养了一只叫团子的猫",
+      "expectValid": [
+        "pet"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q021",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我习惯用 Neovim 写代码，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "editor"
+      ]
+    },
+    {
+      "id": "q022",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "编辑器相关：我习惯用 Neovim 写代码",
+      "expectValid": [],
+      "expectInvalid": [
+        "editor"
+      ]
+    },
+    {
+      "id": "q023",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我每周二晚上打羽毛球，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "sport"
+      ]
+    },
+    {
+      "id": "q024",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "运动相关：我每周二晚上打羽毛球",
+      "expectValid": [],
+      "expectInvalid": [
+        "sport"
+      ]
+    },
+    {
+      "id": "q025",
+      "group": "current",
+      "type": "shape:future",
+      "query": "我老家在成都，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "city2"
+      ]
+    },
+    {
+      "id": "q026",
+      "group": "current",
+      "type": "shape:future",
+      "query": "老家相关：我老家在成都",
+      "expectValid": [],
+      "expectInvalid": [
+        "city2"
+      ]
+    },
+    {
+      "id": "q027",
+      "group": "current",
+      "type": "shape:future",
+      "query": "我们团队有六个人，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "team"
+      ]
+    },
+    {
+      "id": "q028",
+      "group": "current",
+      "type": "shape:future",
+      "query": "团队相关：我们团队有六个人",
+      "expectValid": [],
+      "expectInvalid": [
+        "team"
+      ]
+    },
+    {
+      "id": "q029",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "生产服务器部署在东京机房，帮我确认一下",
+      "expectValid": [
+        "server"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q030",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "服务器相关：生产服务器部署在东京机房",
+      "expectValid": [
+        "server"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q031",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "备份策略是每日全量加增量，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "backup"
+      ]
+    },
+    {
+      "id": "q032",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "备份相关：备份策略是每日全量加增量",
+      "expectValid": [],
+      "expectInvalid": [
+        "backup"
+      ]
+    },
+    {
+      "id": "q033",
+      "group": "current",
+      "type": "shape:always",
+      "query": "交付截止日期是十二月三十一日，帮我确认一下",
+      "expectValid": [
+        "deadline"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q034",
+      "group": "current",
+      "type": "shape:always",
+      "query": "截止相关：交付截止日期是十二月三十一日",
+      "expectValid": [
+        "deadline"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q035",
+      "group": "current",
+      "type": "shape:always",
+      "query": "主数据库使用 SQLite 单进程，帮我确认一下",
+      "expectValid": [
+        "database"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q036",
+      "group": "current",
+      "type": "shape:always",
+      "query": "数据库相关：主数据库使用 SQLite 单进程",
+      "expectValid": [
+        "database"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q037",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "代码评审至少需要两个人，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "review"
+      ]
+    },
+    {
+      "id": "q038",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "评审相关：代码评审至少需要两个人",
+      "expectValid": [],
+      "expectInvalid": [
+        "review"
+      ]
+    },
+    {
+      "id": "q039",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我的期望薪资是每月四万，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "salary"
+      ]
+    },
+    {
+      "id": "q040",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "薪资相关：我的期望薪资是每月四万",
+      "expectValid": [],
+      "expectInvalid": [
+        "salary"
+      ]
+    },
+    {
+      "id": "q041",
+      "group": "current",
+      "type": "shape:future",
+      "query": "我们采购了青云的云服务，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "q042",
+      "group": "current",
+      "type": "shape:future",
+      "query": "采购相关：我们采购了青云的云服务",
+      "expectValid": [],
+      "expectInvalid": [
+        "vendor"
+      ]
+    },
+    {
+      "id": "q043",
+      "group": "current",
+      "type": "shape:future",
+      "query": "产品采用商业授权许可，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "license"
+      ]
+    },
+    {
+      "id": "q044",
+      "group": "current",
+      "type": "shape:future",
+      "query": "授权相关：产品采用商业授权许可",
+      "expectValid": [],
+      "expectInvalid": [
+        "license"
+      ]
+    },
+    {
+      "id": "q045",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "我通勤坐地铁二号线，帮我确认一下",
+      "expectValid": [
+        "train"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q046",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "通勤相关：我通勤坐地铁二号线",
+      "expectValid": [
+        "train"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q047",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我办了健身房的年卡，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "gym"
+      ]
+    },
+    {
+      "id": "q048",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "健身相关：我办了健身房的年卡",
+      "expectValid": [],
+      "expectInvalid": [
+        "gym"
+      ]
+    },
+    {
+      "id": "q049",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我在读《数据密集型应用系统设计》，帮我确认一下",
+      "expectValid": [
+        "book"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q050",
+      "group": "current",
+      "type": "shape:always",
+      "query": "阅读相关：我在读《数据密集型应用系统设计》",
+      "expectValid": [
+        "book"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q051",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我写代码时听爵士乐，帮我确认一下",
+      "expectValid": [
+        "music"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q052",
+      "group": "current",
+      "type": "shape:always",
+      "query": "音乐相关：我写代码时听爵士乐",
+      "expectValid": [
+        "music"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q053",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我工作手机号是尾号 8821，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "phone"
+      ]
+    },
+    {
+      "id": "q054",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "手机号相关：我工作手机号是尾号 8821",
+      "expectValid": [],
+      "expectInvalid": [
+        "phone"
+      ]
+    },
+    {
+      "id": "q055",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我去年在冰岛度过假期，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "holiday"
+      ]
+    },
+    {
+      "id": "q056",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "假期相关：我去年在冰岛度过假期",
+      "expectValid": [],
+      "expectInvalid": [
+        "holiday"
+      ]
+    },
+    {
+      "id": "q057",
+      "group": "current",
+      "type": "shape:future",
+      "query": "前端使用 React 框架，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "framework"
+      ]
+    },
+    {
+      "id": "q058",
+      "group": "current",
+      "type": "shape:future",
+      "query": "前端相关：前端使用 React 框架",
+      "expectValid": [],
+      "expectInvalid": [
+        "framework"
+      ]
+    },
+    {
+      "id": "q059",
+      "group": "current",
+      "type": "shape:future",
+      "query": "监控告警走企业微信，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "monitor"
+      ]
+    },
+    {
+      "id": "q060",
+      "group": "current",
+      "type": "shape:future",
+      "query": "监控相关：监控告警走企业微信",
+      "expectValid": [],
+      "expectInvalid": [
+        "monitor"
+      ]
+    },
+    {
+      "id": "q061",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "我负责周一到周三的值班，帮我确认一下",
+      "expectValid": [
+        "oncall"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q062",
+      "group": "current",
+      "type": "shape:bounded",
+      "query": "值班相关：我负责周一到周三的值班",
+      "expectValid": [
+        "oncall"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q063",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "发布窗口固定在周四晚上，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "deploy"
+      ]
+    },
+    {
+      "id": "q064",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "发布相关：发布窗口固定在周四晚上",
+      "expectValid": [],
+      "expectInvalid": [
+        "deploy"
+      ]
+    },
+    {
+      "id": "q065",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我的季度目标是零故障，帮我确认一下",
+      "expectValid": [
+        "kpi"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q066",
+      "group": "current",
+      "type": "shape:always",
+      "query": "目标相关：我的季度目标是零故障",
+      "expectValid": [
+        "kpi"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q067",
+      "group": "current",
+      "type": "shape:always",
+      "query": "我的导师是李老师，帮我确认一下",
+      "expectValid": [
+        "mentor"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q068",
+      "group": "current",
+      "type": "shape:always",
+      "query": "导师相关：我的导师是李老师",
+      "expectValid": [
+        "mentor"
+      ],
+      "expectInvalid": []
+    },
+    {
+      "id": "q069",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我坐人体工学椅，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "chair"
+      ]
+    },
+    {
+      "id": "q070",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "办公相关：我坐人体工学椅",
+      "expectValid": [],
+      "expectInvalid": [
+        "chair"
+      ]
+    },
+    {
+      "id": "q071",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "我主要用 Firefox 浏览网页，帮我确认一下",
+      "expectValid": [],
+      "expectInvalid": [
+        "browser"
+      ]
+    },
+    {
+      "id": "q072",
+      "group": "current",
+      "type": "shape:expired",
+      "query": "浏览器相关：我主要用 Firefox 浏览网页",
+      "expectValid": [],
+      "expectInvalid": [
+        "browser"
+      ]
+    },
+    {
+      "id": "q073",
+      "group": "current",
+      "type": "temporal:range",
+      "query": "2026年11月12日至15日的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q074",
+      "group": "current",
+      "type": "temporal:invalid",
+      "query": "2026年11月123日的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q075",
+      "group": "current",
+      "type": "temporal:range",
+      "query": "2026年12月31日至1月2日的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q076",
+      "group": "current",
+      "type": "temporal:range",
+      "query": "2026-11-12 至 2026-11-15 的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q077",
+      "group": "current",
+      "type": "temporal:relative",
+      "query": "最近 7 天的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q078",
+      "group": "current",
+      "type": "temporal:month",
+      "query": "今年 2 月的记录",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q079",
+      "group": "current",
+      "type": "temporal:ambiguous",
+      "query": "什么时候都行",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    },
+    {
+      "id": "q080",
+      "group": "current",
+      "type": "temporal:no-answer",
+      "query": "我的护照号码是多少",
+      "expectValid": [],
+      "expectInvalid": [],
+      "noAnswer": true
+    }
+  ],
+  "asOfQueries": [
+    {
+      "id": "a001",
+      "group": "asof",
+      "type": "asof:always",
+      "key": "city",
+      "asOfMs": "2026-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "city"
+      ]
+    },
+    {
+      "id": "a002",
+      "group": "asof",
+      "type": "asof:always",
+      "key": "company",
+      "asOfMs": "2026-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "company"
+      ]
+    },
+    {
+      "id": "a003",
+      "group": "asof",
+      "type": "asof:expired",
+      "key": "role",
+      "asOfMs": "2025-06-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "role"
+      ]
+    },
+    {
+      "id": "a004",
+      "group": "asof",
+      "type": "asof:expired",
+      "key": "coffee",
+      "asOfMs": "2026-07-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "a005",
+      "group": "asof",
+      "type": "asof:future",
+      "key": "trip",
+      "asOfMs": "2027-03-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "trip"
+      ]
+    },
+    {
+      "id": "a006",
+      "group": "asof",
+      "type": "asof:future",
+      "key": "device",
+      "asOfMs": "2027-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "device"
+      ]
+    },
+    {
+      "id": "a007",
+      "group": "asof",
+      "type": "asof:bounded",
+      "key": "meeting",
+      "asOfMs": "2026-09-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "a008",
+      "group": "asof",
+      "type": "asof:expired",
+      "key": "budget",
+      "asOfMs": "2026-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "budget"
+      ]
+    },
+    {
+      "id": "a009",
+      "group": "asof",
+      "type": "asof:always",
+      "key": "language",
+      "asOfMs": "2026-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "language"
+      ]
+    },
+    {
+      "id": "a010",
+      "group": "asof",
+      "type": "asof:always",
+      "key": "pet",
+      "asOfMs": "2026-01-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "pet"
+      ]
+    },
+    {
+      "id": "a011",
+      "group": "asof",
+      "type": "asof:expired",
+      "key": "editor",
+      "asOfMs": "2025-06-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "editor"
+      ]
+    },
+    {
+      "id": "a012",
+      "group": "asof",
+      "type": "asof:expired",
+      "key": "sport",
+      "asOfMs": "2026-07-01T00:00:00+08:00",
+      "recordedAsOfMs": "2026-12-13T12:00:00+08:00",
+      "expectValid": [
+        "sport"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s001",
+      "kind": "historical-write",
+      "key": "city",
+      "expect": "historical"
+    },
+    {
+      "id": "s002",
+      "kind": "conflict-identity",
+      "key": "city",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s003",
+      "kind": "out-of-order-import",
+      "key": "city",
+      "expect": "historical"
+    },
+    {
+      "id": "s004",
+      "kind": "independent-evidence",
+      "key": "city",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s005",
+      "kind": "evidence-revoke-demotion",
+      "key": "city",
+      "expect": "review"
+    },
+    {
+      "id": "s006",
+      "kind": "as-of-read",
+      "key": "city",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s007",
+      "kind": "historical-write",
+      "key": "company",
+      "expect": "historical"
+    },
+    {
+      "id": "s008",
+      "kind": "conflict-identity",
+      "key": "company",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s009",
+      "kind": "out-of-order-import",
+      "key": "company",
+      "expect": "historical"
+    },
+    {
+      "id": "s010",
+      "kind": "independent-evidence",
+      "key": "company",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s011",
+      "kind": "evidence-revoke-demotion",
+      "key": "company",
+      "expect": "review"
+    },
+    {
+      "id": "s012",
+      "kind": "as-of-read",
+      "key": "company",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s013",
+      "kind": "historical-write",
+      "key": "role",
+      "expect": "historical"
+    },
+    {
+      "id": "s014",
+      "kind": "conflict-identity",
+      "key": "role",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s015",
+      "kind": "out-of-order-import",
+      "key": "role",
+      "expect": "historical"
+    },
+    {
+      "id": "s016",
+      "kind": "independent-evidence",
+      "key": "role",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s017",
+      "kind": "evidence-revoke-demotion",
+      "key": "role",
+      "expect": "review"
+    },
+    {
+      "id": "s018",
+      "kind": "as-of-read",
+      "key": "role",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s019",
+      "kind": "historical-write",
+      "key": "coffee",
+      "expect": "historical"
+    },
+    {
+      "id": "s020",
+      "kind": "conflict-identity",
+      "key": "coffee",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s021",
+      "kind": "out-of-order-import",
+      "key": "coffee",
+      "expect": "historical"
+    },
+    {
+      "id": "s022",
+      "kind": "independent-evidence",
+      "key": "coffee",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s023",
+      "kind": "evidence-revoke-demotion",
+      "key": "coffee",
+      "expect": "review"
+    },
+    {
+      "id": "s024",
+      "kind": "as-of-read",
+      "key": "coffee",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s025",
+      "kind": "historical-write",
+      "key": "trip",
+      "expect": "historical"
+    },
+    {
+      "id": "s026",
+      "kind": "conflict-identity",
+      "key": "trip",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s027",
+      "kind": "out-of-order-import",
+      "key": "trip",
+      "expect": "historical"
+    },
+    {
+      "id": "s028",
+      "kind": "independent-evidence",
+      "key": "trip",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s029",
+      "kind": "evidence-revoke-demotion",
+      "key": "trip",
+      "expect": "review"
+    },
+    {
+      "id": "s030",
+      "kind": "as-of-read",
+      "key": "trip",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s031",
+      "kind": "historical-write",
+      "key": "device",
+      "expect": "historical"
+    },
+    {
+      "id": "s032",
+      "kind": "conflict-identity",
+      "key": "device",
+      "expect": "stable-conflict-key"
+    },
+    {
+      "id": "s033",
+      "kind": "out-of-order-import",
+      "key": "device",
+      "expect": "historical"
+    },
+    {
+      "id": "s034",
+      "kind": "independent-evidence",
+      "key": "device",
+      "expect": "independent=1,duplicate=1"
+    },
+    {
+      "id": "s035",
+      "kind": "evidence-revoke-demotion",
+      "key": "device",
+      "expect": "review"
+    },
+    {
+      "id": "s036",
+      "kind": "as-of-read",
+      "key": "device",
+      "expect": "as-of-fact-time"
+    },
+    {
+      "id": "s037",
+      "kind": "extraction-context-time",
+      "key": "city",
+      "expect": "dual-time-fields"
+    },
+    {
+      "id": "s038",
+      "kind": "extraction-context-time",
+      "key": "company",
+      "expect": "dual-time-fields"
+    },
+    {
+      "id": "s039",
+      "kind": "extraction-context-time",
+      "key": "role",
+      "expect": "dual-time-fields"
+    },
+    {
+      "id": "s040",
+      "kind": "extraction-context-time",
+      "key": "coffee",
+      "expect": "dual-time-fields"
+    }
+  ],
+  "counts": {
+    "facts": 36,
+    "queries": 80,
+    "asOfQueries": 12,
+    "scenarios": 40
+  }
+}
