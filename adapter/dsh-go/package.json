@@ -1,0 +1,31 @@
+{
+  "name": "umcm-dsh-go-adapter",
+  "version": "2.3.0-s5-m4.4-realbehavior-rework3-hotfix29",
+  "private": true,
+  "description": "UMCM V2.0 R2.1 S5 — DSH Go 工具版适配器（自动事件采集/补采 + 模型工具查询 + C01 压缩观察 + C02 真实用量映射）",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./lib/*": "./lib/*"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "README.md",
+    "cordis.plugin.example.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:real-host": "node scripts/real-host-check.mjs",
+    "check:skill-guidance": "node scripts/build-skill-guidance.mjs --check",
+    "build:skill-guidance": "node scripts/build-skill-guidance.mjs",
+    "analyze:p2": "node scripts/p2-analyze.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
