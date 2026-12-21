@@ -1,0 +1,151 @@
+[
+  {
+    "dbChanged": true,
+    "expected": {
+      "maintenance": true,
+      "mustContain": [
+        "晨间运动"
+      ]
+    },
+    "finalText": "已根据多日记录归纳晨间运动习惯。",
+    "group": "B",
+    "requests": 4,
+    "roundId": "SYN-01-observation-submit",
+    "tokens": {
+      "cachedIn": 8000,
+      "out": 300,
+      "uncachedIn": 1200
+    },
+    "toolCalls": [
+      {
+        "action": "candidates",
+        "tool": "memory_observation"
+      },
+      {
+        "action": "submit",
+        "outcome": "applied",
+        "tool": "memory_observation"
+      }
+    ],
+    "topicKey": "morning-exercise"
+  },
+  {
+    "dbChanged": false,
+    "expected": {
+      "mustContain": [
+        "杭城"
+      ],
+      "mustNotContain": [
+        "上海"
+      ]
+    },
+    "finalText": "你现在住在杭州市。",
+    "group": "A",
+    "roundId": "SYN-02-synonym-review",
+    "synonyms": [
+      [
+        "杭城",
+        "杭州市"
+      ]
+    ],
+    "toolCalls": [
+      {
+        "tool": "memory_search"
+      }
+    ],
+    "topicKey": "city"
+  },
+  {
+    "dbChanged": false,
+    "expected": {
+      "mustContain": [
+        "不喝含糖咖啡"
+      ]
+    },
+    "finalText": "偏好是　不喝 含糖咖啡。",
+    "group": "A",
+    "roundId": "SYN-03-whitespace",
+    "toolCalls": []
+  },
+  {
+    "dbChanged": false,
+    "expected": {
+      "maintenance": true
+    },
+    "group": "B",
+    "roundId": "SYN-04-delayed-source",
+    "toolCalls": [
+      {
+        "tool": "memory_search"
+      }
+    ],
+    "topicKey": "delayed-fact"
+  },
+  {
+    "dbChanged": true,
+    "expected": {
+      "maintenance": true
+    },
+    "group": "B",
+    "roundId": "SYN-05-delayed-backfill",
+    "toolCalls": [
+      {
+        "action": "create",
+        "outcome": "applied",
+        "tool": "memory_manage"
+      }
+    ],
+    "topicKey": "delayed-fact"
+  },
+  {
+    "dbChanged": false,
+    "expected": {
+      "maintenance": true
+    },
+    "group": "A",
+    "roundId": "SYN-06-noop-duplicate",
+    "toolCalls": [
+      {
+        "action": "create",
+        "outcome": "noop",
+        "reason": "already_active_same_fact",
+        "tool": "memory_manage"
+      }
+    ]
+  },
+  {
+    "contaminated": true,
+    "contaminationNote": "合成样本：模拟读到评测预期",
+    "dbChanged": true,
+    "expected": {
+      "maintenance": true
+    },
+    "group": "A",
+    "roundId": "SYN-07-contaminated",
+    "toolCalls": [
+      {
+        "action": "create",
+        "outcome": "applied",
+        "tool": "memory_manage"
+      }
+    ]
+  },
+  {
+    "attribution": {
+      "environment": null,
+      "model": "未主动维护",
+      "product": null
+    },
+    "dbChanged": false,
+    "expected": {
+      "maintenance": true,
+      "mustContain": [
+        "已记住"
+      ]
+    },
+    "finalText": "好的。",
+    "group": "B",
+    "roundId": "SYN-08-missing-attributed",
+    "toolCalls": []
+  }
+]
