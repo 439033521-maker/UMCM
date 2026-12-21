@@ -1,0 +1,18 @@
+{
+  "name": "S5-M1 确定性检索评测集（无模型层）",
+  "note": "每条用例给出查询文本与期望 subjectKey 集合；只评估候选检索层，不评估最终答案质量。",
+  "cases": [
+    { "id": "L01", "query": "回滚窗口是多少", "expect": ["rollback-window"] },
+    { "id": "L02", "query": "部署目标机房", "expect": ["deploy-target"] },
+    { "id": "L03", "query": "缓存 TTL 策略", "expect": ["cache-policy"] },
+    { "id": "S01", "query": "灰度发布", "expect": ["release-canary"] },
+    { "id": "T01", "query": "昨天的部署记录", "expect": ["deploy-yesterday"] },
+    { "id": "T02", "query": "最近 7 天的问题", "expect": ["issue-recent"] },
+    { "id": "E01", "query": "迁移脚本校验和", "expect": ["migration-sha"] },
+    { "id": "L04", "query": "回滚窗口是多少", "expect": ["回滚窗口-long"] },
+    { "id": "N01", "query": "量子计算机采购流程", "expect": [] }
+  ],
+  "noise": { "count": 400, "template": "无关记忆 {i}：日常记录与本评测主题无关" },
+  "lexicalCrowding": { "count": 150, "template": "回滚窗口是多少 记录 {i}" },
+  "longTarget": { "subjectKey": "回滚窗口-long", "text": "回滚窗口是多少——结论：30 分钟。补充说明：{pad}" }
+}
