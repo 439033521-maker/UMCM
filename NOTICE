@@ -1,0 +1,16 @@
+UMCM — cross-agent unified memory infrastructure
+
+Copyright (C) 439033521-maker
+
+UMCM is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the
+Free Software Foundation, version 3 of the License. The full license
+text is in the LICENSE file in this repository.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+UMCM has no runtime npm dependencies. Development-only dependencies and
+host (non-bundled) dependencies are listed in THIRD_PARTY_NOTICES.md.
+No third-party source code is bundled in this repository; the DSH Go
+host and its packages are external software, not part of UMCM, and are
+not covered by the UMCM license grant above.
