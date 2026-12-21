@@ -1,0 +1,31 @@
+{
+  "name": "umcm-core",
+  "version": "2.3.0-s5-m4.4-realbehavior-rework3-hotfix29",
+  "private": true,
+  "description": "UMCM V2.0 R2.1 S5 — 产品化：Termux 原生安装、CLI 生命周期、可观测性、离线备份恢复与遗忘控制、升级卸载、P01 性能基准与实机验收脚本",
+  "license": "AGPL-3.0-only",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "umcm": "dist/src/runtime/cli-main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "test": "node --test dist/tests/unit/*.test.js dist/tests/contract/*.test.js dist/tests/integration/*.test.js",
+    "test:unit": "node --test dist/tests/unit/*.test.js",
+    "test:contract": "node --test dist/tests/contract/*.test.js",
+    "test:integration": "node --test dist/tests/integration/*.test.js",
+    "fixture:sql": "python3 fixtures/UMCM_V2_R2.1_schema_check.py",
+    "umcm": "node dist/src/runtime/cli-main.js",
+    "test:adapter": "node --test adapter/dsh-go/test/*.test.mjs",
+    "test:all": "npm test && npm run test:adapter"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
