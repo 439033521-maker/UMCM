@@ -1,0 +1,29 @@
+{
+  "_comment": "HF29 S0 集中 run spec 示例：F/N/L 同一 spec 派生 profile/package/Skill/Core/exposure；每阶段产出 stage evidence 后跑 go-run-check.mjs --spec 本文件 --stage-evidence stages.json。占位符须替换为本轮实际值，禁止照抄旧轮。",
+  "runId": "<runId>",
+  "version": "<product-version>",
+  "runRoot": "/abs/<runRoot>",
+  "packageRoot": "/abs/<adapter-package>",
+  "skillRoot": "/abs/<skill-root>",
+  "model": {
+    "provider": "<provider>",
+    "model": "<model>",
+    "reasoning": "high"
+  },
+  "groups": {
+    "A": {
+      "profile": "<profile-A>",
+      "exposure": "full",
+      "sourceId": "<sourceId-A>"
+    },
+    "B": {
+      "profile": "<profile-B>",
+      "exposure": "lazy",
+      "sourceId": "<sourceId-B>"
+    },
+    "D": {
+      "profile": "<profile-D>",
+      "exposure": null
+    }
+  }
+}
